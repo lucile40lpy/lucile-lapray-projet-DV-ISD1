@@ -1,0 +1,886 @@
+﻿Dataset origin;id_Game;Extensions;Mode;Number of players;id_Player;Winner_looser;Score;Wonder;Treasury;Military;Civilian;Commercial;Guilds;Scientific;Cities;Leaders
+online dataset;0;No;Day;4;4;1;51;3;6;18;9;8;7;0;0;0
+online dataset;0;No;Day;4;0;1;50;10;1;-5;32;0;8;4;0;0
+online dataset;0;No;Day;4;4;2;55;15;5;16;0;3;0;16;0;0
+online dataset;0;No;Day;4;0;0;33;3;0;-5;4;0;0;31;0;0
+online dataset;1;No;Day;3;5;1;50;10;4;-3;24;3;8;4;0;0
+online dataset;1;No;Day;3;4;2;61;3;2;11;12;0;7;26;0;0
+online dataset;1;No;Day;3;0;0;47;10;1;10;9;0;0;17;0;0
+online dataset;2;No;Day;4;4;2;44;3;5;-1;20;4;0;13;0;0
+online dataset;2;No;Day;4;0;1;43;0;1;3;12;5;9;13;0;0
+online dataset;2;No;Day;4;4;1;41;10;6;13;9;3;0;0;0;0
+online dataset;2;No;Day;4;0;0;38;10;1;-3;18;3;0;9;0;0
+online dataset;3;No;Day;3;5;2;64;10;5;14;0;0;10;25;0;0
+online dataset;3;No;Day;3;4;0;40;3;0;3;12;8;9;5;0;0
+online dataset;3;No;Day;3;0;1;58;15;3;2;29;0;0;9;0;0
+online dataset;4;No;Day;4;12;1;41;10;6;7;9;5;0;4;0;0
+online dataset;4;No;Day;4;13;2;48;10;4;14;10;0;0;10;0;0
+online dataset;4;No;Day;4;14;1;45;3;0;10;18;0;14;0;0;0
+online dataset;4;No;Day;4;0;0;37;3;4;-6;5;5;9;17;0;0
+online dataset;5;No;Day;3;4;1;53;10;2;9;6;3;14;9;0;0
+online dataset;5;No;Day;3;5;2;61;10;7;14;14;0;0;16;0;0
+online dataset;5;No;Day;3;0;0;46;10;0;-5;30;3;6;2;0;0
+online dataset;6;No;Day;3;5;2;66;15;3;14;6;2;9;17;0;0
+online dataset;6;No;Day;3;0;1;46;3;1;2;35;0;4;1;0;0
+online dataset;6;No;Day;3;15;0;32;10;1;3;7;0;9;2;0;0
+online dataset;7;No;Day;3;16;2;53;10;7;14;19;3;0;0;0;0
+online dataset;7;No;Day;3;17;0;40;10;3;-5;22;2;0;8;0;0
+online dataset;7;No;Day;3;0;1;51;8;1;3;14;0;15;10;0;0
+online dataset;8;No;Day;3;16;2;57;10;4;18;12;3;0;10;0;0
+online dataset;8;No;Day;3;17;0;45;10;4;2;14;0;13;2;0;0
+online dataset;8;No;Day;3;0;1;46;10;0;-4;27;0;0;13;0;0
+online dataset;9;No;Day;3;17;1;53;10;3;11;22;7;0;0;0;0
+online dataset;9;No;Day;3;16;0;48;15;1;11;13;0;6;2;0;0
+online dataset;9;No;Day;3;0;2;66;3;5;-5;5;0;0;58;0;0
+online dataset;10;No;Day;3;17;0;46;7;2;14;14;7;0;2;0;0
+online dataset;10;No;Day;3;16;0;46;10;9;1;13;0;0;13;0;0
+online dataset;10;No;Day;3;0;2;57;3;5;4;10;3;6;26;0;0
+online dataset;11;No;Day;3;17;1;52;5;2;2;13;0;9;21;0;0
+online dataset;11;No;Day;3;16;2;61;7;1;16;14;3;10;10;0;0
+online dataset;11;No;Day;3;0;0;51;2;3;0;26;4;15;1;0;0
+online dataset;12;No;Day;3;17;2;43;20;1;15;2;0;0;5;0;0
+online dataset;12;No;Day;3;16;2;43;5;2;0;13;6;7;10;0;0
+online dataset;12;No;Day;3;0;0;41;7;2;-3;30;0;0;5;0;0
+online dataset;13;No;Day;3;33;1;46;0;0;2;10;4;21;9;0;0
+online dataset;13;No;Day;3;18;0;36;15;1;3;7;0;0;10;0;0
+online dataset;13;No;Day;3;0;2;48;0;2;9;21;0;6;10;0;0
+online dataset;14;No;Day;3;33;0;41;3;0;9;0;3;0;26;0;0
+online dataset;14;No;Day;3;18;2;47;10;3;9;19;0;6;0;0;0
+online dataset;14;No;Day;3;0;1;42;10;6;-6;14;0;0;18;0;0
+online dataset;15;No;Day;3;33;2;56;3;1;17;16;4;15;0;0;0
+online dataset;15;No;Day;3;18;0;44;7;3;5;15;3;0;11;0;0
+online dataset;15;No;Day;3;0;1;46;5;4;-4;16;3;12;10;0;0
+online dataset;16;No;Day;3;33;0;52;7;3;-6;7;3;0;38;0;0
+online dataset;16;No;Day;3;18;2;58;3;4;11;23;5;12;0;0;0
+online dataset;16;No;Day;3;0;1;52;3;1;13;11;0;14;10;0;0
+online dataset;17;No;Day;3;33;0;44;3;5;-6;17;7;15;3;0;0
+online dataset;17;No;Day;3;18;1;51;7;1;14;0;0;13;16;0;0
+online dataset;17;No;Day;3;0;2;65;5;5;8;21;3;13;10;0;0
+online dataset;18;No;Day;4;19;1;52;0;5;-3;23;0;9;18;0;0
+online dataset;18;No;Day;4;16;0;38;3;3;6;0;8;5;13;0;0
+online dataset;18;No;Day;4;13;2;53;10;3;16;23;0;0;1;0;0
+online dataset;18;No;Day;4;0;1;52;10;5;3;10;14;0;10;0;0
+online dataset;19;No;Day;3;14;1;49;10;4;-6;16;0;25;0;0;0
+online dataset;19;No;Day;3;17;2;61;15;4;18;21;3;0;0;0;0
+online dataset;19;No;Day;3;0;0;45;10;1;6;14;4;0;10;0;0
+online dataset;20;No;Day;3;14;2;61;3;1;9;6;0;11;31;0;0
+online dataset;20;No;Day;3;17;0;47;5;6;7;11;7;11;0;0;0
+online dataset;20;No;Day;3;0;0;47;7;3;2;16;3;0;16;0;0
+online dataset;21;No;Day;4;5;2;57;8;0;17;3;0;8;21;0;0
+online dataset;21;No;Day;4;20;1;39;10;1;2;25;0;0;1;0;0
+online dataset;21;No;Day;4;21;1;50;10;9;6;14;11;0;0;0;0
+online dataset;21;No;Day;4;0;0;36;10;3;-3;10;0;0;16;0;0
+online dataset;22;No;Day;3;5;0;34;3;1;0;4;0;13;13;0;0
+online dataset;22;No;Day;3;20;1;44;10;6;8;9;7;0;4;0;0
+online dataset;22;No;Day;3;21;1;49;10;6;-3;26;10;0;0;0;0
+online dataset;22;No;Day;3;0;2;59;15;9;17;7;4;7;0;0;0
+online dataset;23;No;Day;3;17;2;56;10;3;14;4;0;0;25;0;0
+online dataset;23;No;Day;3;0;1;52;3;3;8;21;0;8;9;0;0
+online dataset;23;No;Day;3;15;0;33;3;2;-6;20;5;5;4;0;0
+online dataset;24;No;Day;4;5;2;49;10;1;12;17;0;0;9;0;0
+online dataset;24;No;Day;4;20;0;39;10;6;6;10;0;6;1;0;0
+online dataset;24;No;Day;4;21;1;40;10;3;3;4;3;15;2;0;0
+online dataset;24;No;Day;4;0;1;43;15;4;-3;13;4;0;10;0;0
+online dataset;25;No;Day;3;4;1;44;10;1;9;5;2;8;9;0;0
+online dataset;25;No;Day;3;5;0;42;10;2;-4;12;0;9;13;0;0
+online dataset;25;No;Day;3;0;2;51;15;0;11;8;0;7;10;0;0
+online dataset;26;No;Day;4;17;1;45;15;0;12;7;0;6;5;0;0
+online dataset;26;No;Day;4;22;0;38;10;4;4;7;4;9;0;0;0
+online dataset;26;No;Day;4;23;2;46;10;1;8;11;7;0;9;0;0
+online dataset;26;No;Day;4;0;1;42;3;1;-2;15;0;0;25;0;0
+online dataset;27;No;Day;4;22;1;45;3;5;7;9;4;8;9;0;0
+online dataset;27;No;Day;4;17;1;51;20;4;-2;5;8;0;16;0;0
+online dataset;27;No;Day;4;23;0;38;0;3;9;25;0;0;1;0;0
+online dataset;27;No;Day;4;0;2;59;3;3;10;5;0;7;31;0;0
+online dataset;28;No;Day;4;17;2;56;0;0;8;10;0;10;28;0;0
+online dataset;28;No;Day;4;22;0;39;3;5;-5;19;6;11;0;0;0
+online dataset;28;No;Day;4;23;1;44;3;2;5;10;3;5;16;0;0
+online dataset;28;No;Day;4;0;1;48;20;2;14;7;3;0;2;0;0
+online dataset;29;No;Day;3;4;1;53;10;4;18;13;0;8;0;0;0
+online dataset;29;No;Day;3;5;0;49;10;1;5;6;0;7;20;0;0
+online dataset;29;No;Day;3;0;2;54;10;6;-5;25;3;13;2;0;0
+online dataset;30;No;Day;4;22;0;27;3;2;11;10;0;0;1;0;0
+online dataset;30;No;Day;4;12;1;39;2;4;9;16;2;5;1;0;0
+online dataset;30;No;Day;4;13;2;43;0;6;4;22;4;6;1;0;0
+online dataset;30;No;Day;4;17;1;33;3;2;-2;5;0;0;25;0;0
+online dataset;31;No;Day;3;4;0;47;10;5;12;0;0;15;5;0;0
+online dataset;31;No;Day;3;5;0;47;3;4;-4;20;8;7;9;0;0
+online dataset;31;No;Day;3;0;2;48;3;3;10;9;3;0;20;0;0
+online dataset;32;No;Day;3;0;2;52;10;2;6;16;0;0;18;0;0
+online dataset;32;No;Day;3;4;0;38;10;4;-2;17;0;0;9;0;0
+online dataset;32;No;Day;3;5;1;44;3;2;12;10;7;0;10;0;0
+online dataset;33;No;Day;3;15;0;34;3;4;-1;12;6;0;10;0;0
+online dataset;33;No;Day;3;4;1;52;15;3;10;9;0;6;9;0;0
+online dataset;33;No;Day;3;0;2;58;10;2;8;20;0;0;18;0;0
+online dataset;34;No;Day;5;16;0;38;10;2;-2;12;0;0;16;0;0
+online dataset;34;No;Day;5;25;1;47;10;4;18;8;3;4;0;0;0
+online dataset;34;No;Day;5;26;1;39;3;1;-6;17;0;11;13;0;0
+online dataset;34;No;Day;5;17;1;48;3;4;12;12;4;0;13;0;0
+online dataset;34;No;Day;5;0;2;50;10;1;8;14;0;7;10;0;0
+online dataset;35;No;Day;3;4;1;44;3;0;8;15;0;5;13;0;0
+online dataset;35;No;Day;3;0;2;63;0;3;12;8;3;6;31;0;0
+online dataset;35;No;Day;3;15;0;42;7;4;-4;24;3;8;0;0;0
+online dataset;36;No;Day;3;17;0;52;7;5;6;21;7;6;0;0;0
+online dataset;36;No;Day;3;16;2;58;3;2;18;13;0;9;13;0;0
+online dataset;36;No;Day;3;0;1;53;3;2;-6;19;4;0;31;0;0
+online dataset;37;No;Day;3;17;2;57;7;3;16;7;0;14;10;0;0
+online dataset;37;No;Day;3;16;0;54;5;1;6;32;0;9;1;0;0
+online dataset;37;No;Day;3;0;1;56;3;5;-4;9;8;6;29;0;0
+online dataset;38;No;Day;6;16;1;43;10;2;7;14;0;0;10;0;0
+online dataset;38;No;Day;6;26;1;49;10;1;-4;8;0;9;25;0;0
+online dataset;38;No;Day;6;17;1;39;10;2;6;11;0;0;10;0;0
+online dataset;38;No;Day;6;25;0;25;3;1;8;0;9;2;2;0;0
+online dataset;38;No;Day;6;0;1;46;15;6;9;13;3;0;0;0;0
+online dataset;38;No;Day;6;27;2;51;10;5;4;16;0;12;4;0;0
+online dataset;39;No;Day;4;0;1;43;15;3;5;10;3;6;1;0;0
+online dataset;39;No;Day;4;28;2;45;10;3;17;12;3;0;0;0;0
+online dataset;39;No;Day;4;13;0;40;3;5;-4;20;4;2;10;0;0
+online dataset;39;No;Day;4;5;1;41;3;4;6;3;4;20;1;0;0
+online dataset;40;No;Day;4;0;2;53;10;1;15;15;7;0;5;0;0
+online dataset;40;No;Day;4;18;2;53;10;5;2;17;6;12;1;0;0
+online dataset;40;No;Day;4;0;0;45;10;6;-3;0;3;13;16;0;0
+online dataset;40;No;Day;4;18;1;47;3;3;10;11;2;0;18;0;0
+online dataset;41;No;Day;3;18;1;33;10;1;12;3;2;0;5;0;0
+online dataset;41;No;Day;3;0;2;46;3;1;11;4;3;6;18;0;0
+online dataset;41;No;Day;3;15;0;32;3;3;-5;20;0;7;4;0;0
+online dataset;42;No;Day;3;15;0;23;0;2;2;12;4;2;1;0;0
+online dataset;42;No;Day;3;18;1;41;10;5;1;6;3;6;10;0;0
+online dataset;42;No;Day;3;0;2;64;15;2;13;14;0;10;10;0;0
+online dataset;43;No;Day;3;18;1;50;7;8;14;21;0;0;0;0;0
+online dataset;43;No;Day;3;13;0;47;15;2;-6;15;0;0;21;0;0
+online dataset;43;No;Day;3;0;2;61;7;5;10;13;7;15;4;0;0
+online dataset;44;No;Day;3;18;1;56;5;5;16;6;0;24;0;0;0
+online dataset;44;No;Day;3;0;2;63;10;2;6;33;0;12;0;0;0
+online dataset;44;No;Day;3;15;0;37;8;0;-4;10;0;7;16;0;0
+online dataset;45;No;Day;3;4;0;48;3;4;-6;19;4;8;16;0;0
+online dataset;45;No;Day;3;5;2;58;10;3;16;0;0;16;13;0;0
+online dataset;45;No;Day;3;0;1;50;5;2;8;25;3;7;0;0;0
+online dataset;46;No;Day;3;17;1;51;10;6;-6;4;4;0;33;0;0
+online dataset;46;No;Day;3;16;0;48;3;0;17;14;0;13;1;0;0
+online dataset;46;No;Day;3;0;2;56;5;6;7;20;3;6;9;0;0
+online dataset;47;No;Day;3;4;1;51;3;7;-6;27;2;0;18;0;0
+online dataset;47;No;Day;3;5;0;49;10;2;8;12;4;0;13;0;0
+online dataset;47;No;Day;3;0;2;66;15;3;16;8;0;24;0;0;0
+online dataset;48;No;Day;3;35;1;48;3;0;2;33;3;5;2;0;0
+online dataset;48;No;Day;3;13;0;36;7;4;1;0;3;0;21;0;0
+online dataset;48;No;Day;3;0;2;57;20;5;9;9;5;9;0;0;0
+online dataset;49;No;Day;3;17;0;55;3;2;-4;26;0;12;16;0;0
+online dataset;49;No;Day;3;16;1;63;3;3;7;10;7;8;25;0;0
+online dataset;49;No;Day;3;0;2;69;10;5;13;12;0;28;1;0;0
+online dataset;50;No;Day;3;17;0;46;15;1;14;9;0;6;1;0;0
+online dataset;50;No;Day;3;16;2;51;10;1;10;19;4;6;1;0;0
+online dataset;50;No;Day;3;0;0;46;3;2;-6;14;0;7;26;0;0
+online dataset;51;No;Day;3;17;1;47;3;6;11;6;0;0;21;0;0
+online dataset;51;No;Day;3;16;0;45;20;1;-3;21;0;5;1;0;0
+online dataset;51;No;Day;3;0;2;55;7;5;10;24;7;2;0;0;0
+online dataset;52;No;Day;3;17;0;43;10;4;-4;8;4;0;21;0;0
+online dataset;52;No;Day;3;16;1;55;0;2;6;15;0;7;25;0;0
+online dataset;52;No;Day;3;0;2;57;5;2;16;16;2;16;0;0;0
+online dataset;53;No;Day;3;16;0;36;8;2;0;10;0;0;16;0;0
+online dataset;53;No;Day;3;17;1;41;5;0;0;12;0;24;0;0;0
+online dataset;53;No;Day;3;0;2;51;10;10;0;19;12;0;0;0;0
+online dataset;54;No;Day;3;17;2;54;10;2;13;10;3;0;16;0;0
+online dataset;54;No;Day;3;16;0;45;7;5;7;16;0;9;1;0;0
+online dataset;54;No;Day;3;0;1;52;3;2;-4;18;0;5;28;0;0
+online dataset;55;No;Day;3;13;1;54;10;2;1;6;0;9;26;0;0
+online dataset;55;No;Day;3;26;0;46;10;2;-1;27;4;4;0;0;0
+online dataset;55;No;Day;3;0;2;61;10;6;18;16;3;8;0;0;0
+online dataset;56;No;Day;3;18;2;48;3;2;12;13;0;8;10;0;0
+online dataset;56;No;Day;3;0;1;44;0;4;11;16;0;0;13;0;0
+online dataset;56;No;Day;3;15;0;21;3;1;-5;6;1;10;5;0;0
+online dataset;57;No;Day;4;36;2;60;3;8;1;8;6;0;34;0;0
+online dataset;57;No;Day;4;18;0;47;5;3;12;19;0;8;0;0;0
+online dataset;57;No;Day;4;0;1;55;20;7;9;10;9;0;0;0;0
+online dataset;57;No;Day;4;33;1;50;3;0;4;14;8;13;8;0;0
+online dataset;58;No;Day;3;13;1;52;10;1;-6;0;0;9;38;0;0
+online dataset;58;No;Day;3;26;0;39;10;1;7;19;0;0;2;0;0
+online dataset;58;No;Day;3;0;2;64;10;5;17;24;0;8;0;0;0
+online dataset;59;No;Day;4;36;0;36;10;4;3;13;0;6;0;0;0
+online dataset;59;No;Day;4;18;1;40;0;3;5;13;3;0;16;0;0
+online dataset;59;No;Day;4;33;2;49;10;3;-1;19;0;8;10;0;0
+online dataset;59;No;Day;4;0;1;48;10;2;7;3;4;6;16;0;0
+online dataset;60;No;Day;4;13;0;39;10;4;-4;18;6;0;5;0;0
+online dataset;60;No;Day;4;35;1;42;7;5;5;17;3;0;5;0;0
+online dataset;60;No;Day;4;0;2;51;7;3;13;10;3;15;0;0;0
+online dataset;60;No;Day;4;37;1;45;8;2;6;0;0;12;17;0;0
+online dataset;61;No;Day;3;35;1;51;3;5;3;30;0;0;10;0;0
+online dataset;61;No;Day;3;37;0;45;7;1;-4;10;0;0;31;0;0
+online dataset;61;No;Day;3;0;2;52;3;0;11;10;5;23;0;0;0
+online dataset;62;No;Day;3;35;0;36;3;1;-3;25;0;0;10;0;0
+online dataset;62;No;Day;3;37;1;53;0;1;1;8;0;0;43;0;0
+online dataset;62;No;Day;3;0;2;54;15;2;8;16;0;13;0;0;0
+online dataset;63;No;Day;3;17;2;62;3;5;11;4;2;6;31;0;0
+online dataset;63;No;Day;3;0;0;51;20;1;-6;32;4;0;0;0;0
+online dataset;63;No;Day;3;14;1;52;7;2;13;6;0;14;10;0;0
+online dataset;64;No;Day;3;17;1;54;15;8;10;7;6;8;0;0;0
+online dataset;64;No;Day;3;0;0;46;10;5;3;28;0;0;0;0;0
+online dataset;64;No;Day;3;14;2;55;10;1;5;18;0;21;0;0;0
+online dataset;65;No;Day;3;0;0;40;13;3;6;0;9;9;0;0;0
+online dataset;65;No;Day;3;17;1;42;10;7;-6;14;0;7;10;0;0
+online dataset;65;No;Day;3;14;2;58;5;2;18;21;3;9;0;0;0
+online dataset;66;No;Day;3;38;0;41;10;3;-4;28;3;0;1;0;0
+online dataset;66;No;Day;3;39;2;67;0;7;18;21;7;14;0;0;0
+online dataset;66;No;Day;3;0;2;67;3;2;4;0;0;10;48;0;0
+online dataset;67;No;Day;3;5;1;57;10;2;8;4;0;8;25;0;0
+online dataset;67;No;Day;3;28;0;41;7;6;-1;12;4;0;13;0;0
+online dataset;67;No;Day;3;0;2;61;5;5;9;26;3;13;0;0;0
+online dataset;68;No;Day;3;5;1;52;3;0;8;21;4;6;10;0;0
+online dataset;68;No;Day;3;28;0;50;7;4;-5;10;0;13;21;0;0
+online dataset;68;No;Day;3;0;2;58;13;6;12;15;6;6;0;0;0
+online dataset;69;No;Day;3;13;1;48;10;5;-6;0;3;0;36;0;0
+online dataset;69;No;Day;3;26;0;42;3;3;6;11;0;6;13;0;0
+online dataset;69;No;Day;3;0;2;70;10;4;18;17;5;16;0;0;0
+online dataset;70;No;Day;3;4;0;51;10;3;-6;21;0;7;16;0;0
+online dataset;70;No;Day;3;5;2;63;7;1;17;5;3;5;25;0;0
+online dataset;70;No;Day;3;0;0;51;3;3;7;17;0;17;4;0;0
+online dataset;71;No;Day;5;5;1;47;10;2;14;11;0;0;10;0;0
+online dataset;71;No;Day;5;4;0;40;10;4;8;6;3;0;9;0;0
+online dataset;71;No;Day;5;13;1;49;15;4;-6;13;0;10;13;0;0
+online dataset;71;No;Day;5;35;2;51;10;3;7;16;2;13;0;0;0
+online dataset;71;No;Day;5;0;1;43;3;3;7;19;4;7;0;0;0
+online dataset;72;No;Day;6;13;1;55;3;5;1;11;4;0;31;0;0
+online dataset;72;No;Day;6;18;1;48;3;5;0;14;7;6;13;0;0
+online dataset;72;No;Day;6;40;2;64;7;9;13;10;6;19;0;0;0
+online dataset;72;No;Day;6;33;0;45;7;6;-6;14;0;14;10;0;0
+online dataset;72;No;Day;6;41;1;53;20;5;7;10;10;0;1;0;0
+online dataset;72;No;Day;6;0;1;52;5;1;17;19;0;0;10;0;0
+online dataset;73;No;Day;3;18;0;55;5;10;14;10;3;13;0;0;0
+online dataset;73;No;Day;3;33;2;67;3;0;-5;14;0;7;48;0;0
+online dataset;73;No;Day;3;0;1;57;10;2;9;19;4;13;0;0;0
+online dataset;74;No;Day;4;14;0;45;7;4;10;21;3;0;0;0;0
+online dataset;74;No;Day;4;12;2;57;3;1;-2;8;0;0;47;0;0
+online dataset;74;No;Day;4;13;1;50;20;4;5;8;5;8;0;0;0
+online dataset;74;No;Day;4;0;1;47;3;3;9;24;4;0;4;0;0
+online dataset;75;No;Day;4;42;0;47;5;8;7;3;6;16;2;0;0
+online dataset;75;No;Day;4;4;1;51;7;2;13;14;0;14;1;0;0
+online dataset;75;No;Day;4;5;2;58;7;2;2;19;0;0;28;0;0
+online dataset;75;No;Day;4;0;1;49;10;7;0;21;7;4;0;0;0
+online dataset;76;No;Day;4;35;0;44;3;2;10;3;4;9;13;0;0
+online dataset;76;No;Day;4;43;1;48;5;7;6;6;7;8;9;0;0
+online dataset;76;No;Day;4;13;2;55;5;3;-3;14;2;0;34;0;0
+online dataset;76;No;Day;4;0;1;54;7;7;9;12;5;13;1;0;0
+online dataset;77;No;Day;4;17;1;43;10;2;11;5;0;14;1;0;0
+online dataset;77;No;Day;4;4;0;40;10;0;6;19;5;0;0;0;0
+online dataset;77;No;Day;4;0;2;57;10;4;10;8;3;9;13;0;0
+online dataset;77;No;Day;4;14;1;46;10;4;-3;14;4;7;10;0;0
+online dataset;78;No;Day;3;4;2;51;7;4;11;13;0;0;16;0;0
+online dataset;78;No;Day;3;0;1;40;3;2;4;10;5;0;16;0;0
+online dataset;78;No;Day;3;15;0;38;3;2;-3;13;4;15;4;0;0
+online dataset;79;No;Day;4;16;2;43;10;6;5;4;8;8;2;0;0
+online dataset;79;No;Day;4;17;2;43;10;1;1;7;0;7;17;0;0
+online dataset;79;No;Day;4;25;0;37;3;4;12;0;4;4;10;0;0
+online dataset;79;No;Day;4;0;0;37;3;1;6;16;3;6;2;0;0
+online dataset;80;No;Day;3;16;0;40;13;1;10;3;0;0;13;0;0
+online dataset;80;No;Day;3;17;1;41;7;6;-2;14;6;0;10;0;0
+online dataset;80;No;Day;3;0;2;46;5;2;8;13;0;5;13;0;0
+online dataset;81;No;Day;3;5;0;40;10;1;-2;6;0;0;25;0;0
+online dataset;81;No;Day;3;4;0;40;10;3;-2;10;3;7;9;0;0
+online dataset;81;No;Day;3;0;2;48;3;2;16;18;0;7;2;0;0
+online dataset;82;No;Day;4;44;0;40;10;8;-4;18;3;4;1;0;0
+online dataset;82;No;Day;4;11;2;59;15;1;18;14;0;11;0;0;0
+online dataset;82;No;Day;4;13;1;47;3;1;6;11;0;0;26;0;0
+online dataset;82;No;Day;4;0;1;48;10;3;4;0;5;17;9;0;0
+online dataset;83;No;Day;4;44;0;45;3;0;6;5;0;6;25;0;0
+online dataset;83;No;Day;4;11;2;52;10;4;12;17;4;5;0;0;0
+online dataset;83;No;Day;4;13;1;49;10;4;12;8;0;6;9;0;0
+online dataset;83;No;Day;4;0;1;49;15;4;-6;13;6;17;0;0;0
+online dataset;84;No;Day;4;44;0;40;3;2;-2;7;4;0;26;0;0
+online dataset;84;No;Day;4;13;1;47;10;3;-1;7;0;12;16;0;0
+online dataset;84;No;Day;4;11;1;50;5;6;9;20;3;7;0;0;0
+online dataset;84;No;Day;4;0;2;58;20;3;10;16;9;0;0;0;0
+online dataset;85;No;Day;4;12;0;33;10;1;4;11;3;0;4;0;0
+online dataset;85;No;Day;4;14;1;47;10;3;4;22;3;4;1;0;0
+online dataset;85;No;Day;4;13;1;40;10;4;0;8;0;0;18;0;0
+online dataset;85;No;Day;4;0;2;52;10;0;16;10;0;6;10;0;0
+online dataset;86;No;Day;4;16;0;37;10;2;-1;16;0;0;10;0;0
+online dataset;86;No;Day;4;17;1;47;3;5;11;24;4;0;0;0;0
+online dataset;86;No;Day;4;14;2;73;10;2;-6;14;0;8;45;0;0
+online dataset;86;No;Day;4;0;1;55;15;8;11;0;12;9;0;0;0
+online dataset;87;No;Day;5;12;1;44;10;0;0;16;0;8;10;0;0
+online dataset;87;No;Day;5;16;1;45;3;5;10;9;0;8;10;0;0
+online dataset;87;No;Day;5;14;0;40;10;2;-3;0;3;7;21;0;0
+online dataset;87;No;Day;5;0;1;50;3;2;5;19;3;0;18;0;0
+online dataset;87;No;Day;5;17;2;60;10;8;18;17;3;4;0;0;0
+online dataset;88;No;Day;3;37;2;51;3;6;-5;17;7;7;16;0;0
+online dataset;88;No;Day;3;35;0;42;0;4;14;13;5;4;2;0;0
+online dataset;88;No;Day;3;0;1;48;3;0;9;5;0;0;31;0;0
+online dataset;89;No;Day;4;17;1;50;3;0;2;8;3;14;20;0;0
+online dataset;89;No;Day;4;14;2;67;10;5;0;31;3;17;1;0;0
+online dataset;89;No;Day;4;16;0;46;3;7;5;13;0;0;18;0;0
+online dataset;89;No;Day;4;0;1;54;7;12;15;6;6;8;0;0;0
+online dataset;90;No;Day;4;17;2;46;0;2;1;29;3;7;4;0;0
+online dataset;90;No;Day;4;14;2;46;13;3;8;9;6;7;0;0;0
+online dataset;90;No;Day;4;16;1;44;7;7;4;6;0;0;20;0;0
+online dataset;90;No;Day;4;0;0;43;2;0;9;6;0;9;17;0;0
+online dataset;91;No;Day;4;13;0;40;3;1;-6;10;3;9;20;0;0
+online dataset;91;No;Day;4;16;1;45;15;1;18;4;0;6;1;0;0
+online dataset;91;No;Day;4;17;1;42;10;1;1;14;0;0;16;0;0
+online dataset;91;No;Day;4;0;2;55;10;10;11;16;8;0;0;0;0
+online dataset;92;No;Day;4;17;0;39;3;2;8;10;0;0;16;0;0
+online dataset;92;No;Day;4;13;1;53;20;7;0;14;4;8;0;0;0
+online dataset;92;No;Day;4;16;1;50;5;2;2;16;0;0;25;0;0
+online dataset;92;No;Day;4;0;2;54;7;1;14;13;2;7;10;0;0
+online dataset;93;No;Day;3;33;1;47;5;2;4;6;2;0;28;0;0
+online dataset;93;No;Day;3;18;0;41;3;2;-3;28;3;0;8;0;0
+online dataset;93;No;Day;3;0;2;62;7;5;17;4;3;25;1;0;0
+online dataset;94;No;Day;3;33;2;55;10;2;8;0;0;25;10;0;0
+online dataset;94;No;Day;3;18;0;49;3;5;-3;13;0;0;31;0;0
+online dataset;94;No;Day;3;0;1;54;5;2;13;16;0;8;10;0;0
+online dataset;95;No;Day;3;33;2;57;5;5;-5;11;3;28;10;0;0
+online dataset;95;No;Day;3;18;0;48;7;2;11;22;0;6;0;0;0
+online dataset;95;No;Day;3;0;1;51;0;3;12;12;0;6;18;0;0
+online dataset;96;No;Day;3;4;2;57;15;4;6;25;3;4;0;0;0
+online dataset;96;No;Day;3;5;1;46;10;3;4;8;3;0;18;0;0
+online dataset;96;No;Day;3;0;0;42;3;2;8;14;0;13;2;0;0
+online dataset;97;No;Day;4;28;0;34;10;1;0;2;4;0;17;0;0
+online dataset;97;No;Day;4;13;1;49;10;5;0;18;0;0;16;0;0
+online dataset;97;No;Day;4;5;1;51;3;0;7;6;3;14;18;0;0
+online dataset;97;No;Day;4;0;2;59;0;4;13;17;0;25;0;0;0
+online dataset;98;No;Day;3;35;1;51;10;4;18;8;3;8;0;0;0
+online dataset;98;No;Day;3;13;0;41;10;4;-5;16;3;0;13;0;0
+online dataset;98;No;Day;3;37;2;61;3;1;5;12;4;8;28;0;0
+online dataset;99;No;Day;4;4;0;40;7;3;6;0;4;7;13;0;0
+online dataset;99;No;Day;4;5;1;47;5;3;12;15;5;7;0;0;0
+online dataset;99;No;Day;4;13;2;57;0;7;-6;12;0;16;28;0;0
+online dataset;99;No;Day;4;0;2;57;3;2;7;25;3;7;10;0;0
+online dataset;100;No;Day;3;4;0;45;15;1;-4;18;0;5;10;0;0
+online dataset;100;No;Day;3;5;2;52;0;2;12;10;0;0;28;0;0
+online dataset;100;No;Day;3;0;2;52;10;5;10;18;8;0;1;0;0
+online dataset;101;No;Day;3;4;1;59;3;5;-2;18;2;23;10;0;0
+online dataset;101;No;Day;3;5;2;62;5;1;11;6;0;14;25;0;0
+online dataset;101;No;Day;3;0;0;43;10;1;9;23;0;0;0;0;0
+online dataset;102;No;Day;4;5;1;47;10;1;5;8;3;4;16;0;0
+online dataset;102;No;Day;4;28;1;47;10;6;2;9;7;8;5;0;0
+online dataset;102;No;Day;4;13;0;45;10;2;0;15;0;0;18;0;0
+online dataset;102;No;Day;4;0;2;51;10;3;17;12;3;6;0;0;0
+online dataset;103;No;Day;3;16;0;49;10;2;5;6;0;5;21;0;0
+online dataset;103;No;Day;3;17;1;51;10;6;2;10;5;0;18;0;0
+online dataset;103;No;Day;3;0;2;54;10;2;5;34;0;3;0;0;0
+online dataset;104;No;Day;4;0;2;52;8;1;10;23;3;6;1;0;0
+online dataset;104;No;Day;4;16;2;52;3;4;-5;3;0;0;47;0;0
+online dataset;104;No;Day;4;17;1;49;3;3;1;6;4;16;16;0;0
+online dataset;104;No;Day;4;14;0;42;7;2;14;17;0;2;0;0;0
+online dataset;105;No;Day;4;0;2;57;7;6;16;8;7;13;0;0;0
+online dataset;105;No;Day;4;16;0;44;3;8;2;5;0;0;26;0;0
+online dataset;105;No;Day;4;17;1;53;3;1;-4;19;0;8;26;0;0
+online dataset;105;No;Day;4;14;1;50;5;4;2;25;0;14;0;0;0
+online dataset;106;No;Day;3;16;2;54;0;4;14;30;2;0;4;0;0
+online dataset;106;No;Day;3;17;0;46;3;3;-5;14;0;5;26;0;0
+online dataset;106;No;Day;3;0;1;50;5;1;9;0;3;14;18;0;0
+online dataset;107;No;Day;3;17;0;52;10;2;6;0;0;8;26;0;0
+online dataset;107;No;Day;3;16;0;52;10;2;-4;34;0;9;1;0;0
+online dataset;107;No;Day;3;0;2;55;10;3;16;3;4;6;13;0;0
+online dataset;108;No;Day;3;45;0;34;7;1;-5;21;0;5;5;0;0
+online dataset;108;No;Day;3;46;2;44;3;1;9;14;1;6;10;0;0
+online dataset;108;No;Day;3;47;1;38;2;4;12;9;7;0;4;0;0
+online dataset;109;No;Day;3;45;2;65;7;4;15;21;2;7;9;0;0
+online dataset;109;No;Day;3;46;1;55;3;7;8;12;0;0;25;0;0
+online dataset;109;No;Day;3;47;0;32;10;1;-5;2;1;18;5;0;0
+online dataset;110;No;Day;4;48;1;48;7;3;6;19;5;6;2;0;0
+online dataset;110;No;Day;4;45;2;49;7;2;5;7;4;8;16;0;0
+online dataset;110;No;Day;4;49;0;43;5;3;1;5;0;20;9;0;0
+online dataset;110;No;Day;4;46;1;48;3;0;12;23;0;0;10;0;0
+online dataset;111;No;Day;3;50;0;50;10;3;9;21;7;0;0;0;0
+online dataset;111;No;Day;3;51;2;61;3;2;11;9;0;3;33;0;0
+online dataset;111;No;Day;3;45;1;52;10;2;-2;23;3;0;16;0;0
+online dataset;112;No;Day;4;48;2;52;10;8;17;4;13;0;0;0;0
+online dataset;112;No;Day;4;45;1;49;10;2;-4;17;0;15;9;0;0
+online dataset;112;No;Day;4;49;0;43;3;2;0;0;2;8;28;0;0
+online dataset;112;No;Day;4;46;1;49;15;1;6;26;0;0;1;0;0
+online dataset;113;No;Day;4;48;0;38;3;5;3;3;7;7;10;0;0
+online dataset;113;No;Day;4;45;1;50;10;3;5;13;0;6;13;0;0
+online dataset;113;No;Day;4;49;2;55;7;7;-3;25;3;10;6;0;0
+online dataset;113;No;Day;4;46;1;45;3;1;13;0;0;0;28;0;0
+online dataset;114;No;Day;4;48;1;49;10;3;7;0;3;0;26;0;0
+online dataset;114;No;Day;4;45;1;49;10;3;2;23;5;5;1;0;0
+online dataset;114;No;Day;4;49;0;45;15;4;1;0;6;10;9;0;0
+online dataset;114;No;Day;4;46;2;63;10;8;8;15;3;9;10;0;0
+online dataset;115;No;Day;4;48;0;47;7;5;18;11;4;0;2;0;0
+online dataset;115;No;Day;4;45;1;55;7;2;2;18;0;22;4;0;0
+online dataset;115;No;Day;4;49;2;57;3;10;11;11;14;7;1;0;0
+online dataset;115;No;Day;4;46;1;51;3;1;-5;15;0;0;37;0;0
+online dataset;116;No;Day;3;46;1;57;10;5;7;14;3;0;18;0;0
+online dataset;116;No;Day;3;45;2;59;3;7;17;3;8;5;16;0;0
+online dataset;116;No;Day;3;52;0;35;2;1;-6;15;0;18;5;0;0
+online dataset;117;No;Day;3;46;1;63;3;3;8;6;0;6;37;0;0
+online dataset;117;No;Day;3;45;2;70;10;9;12;32;3;0;4;0;0
+online dataset;117;No;Day;3;52;0;22;13;0;-4;4;2;2;5;0;0
+online dataset;118;No;Day;7;53;1;45;3;0;-6;26;3;6;13;0;0
+online dataset;118;No;Day;7;48;1;64;15;5;8;12;3;0;21;0;0
+online dataset;118;No;Day;7;49;1;52;3;4;9;3;5;3;25;0;0
+online dataset;118;No;Day;7;54;1;42;10;3;-2;23;0;8;0;0;0
+online dataset;118;No;Day;7;55;1;43;10;1;17;3;8;0;4;0;0
+online dataset;118;No;Day;7;56;0;38;10;5;-2;17;0;7;1;0;0
+online dataset;118;No;Day;7;45;2;66;10;6;14;16;3;17;0;0;0
+online dataset;119;No;Day;7;48;2;62;3;4;7;17;0;10;21;0;0
+online dataset;119;No;Day;7;49;1;60;10;7;-5;15;8;25;0;0;0
+online dataset;119;No;Day;7;54;1;60;10;4;8;5;0;7;26;0;0
+online dataset;119;No;Day;7;56;1;55;10;1;14;10;2;0;18;0;0
+online dataset;119;No;Day;7;57;0;36;3;3;1;20;6;2;1;0;0
+online dataset;119;No;Day;7;58;1;48;10;4;9;15;0;0;10;0;0
+online dataset;119;No;Day;7;45;1;53;15;3;6;17;5;6;1;0;0
+online dataset;120;No;Day;7;48;1;50;3;5;10;9;5;0;18;0;0
+online dataset;120;No;Day;7;49;2;64;7;10;4;12;4;27;0;0;0
+online dataset;120;No;Day;7;54;1;47;10;1;-4;2;2;7;29;0;0
+online dataset;120;No;Day;7;56;1;55;7;4;18;16;0;6;4;0;0
+online dataset;120;No;Day;7;57;1;61;20;9;2;21;9;0;0;0;0
+online dataset;120;No;Day;7;58;0;32;3;1;-4;17;2;0;13;0;0
+online dataset;120;No;Day;7;45;1;46;5;3;7;17;2;7;5;0;0
+online dataset;121;No;Day;7;59;2;60;10;2;16;16;0;16;0;0;0
+online dataset;121;No;Day;7;60;1;44;10;1;8;5;1;15;4;0;0
+online dataset;121;No;Day;7;62;1;46;15;1;-6;29;6;0;1;0;0
+online dataset;121;No;Day;7;63;1;56;10;6;9;6;0;0;25;0;0
+online dataset;121;No;Day;7;61;1;43;10;0;9;11;0;0;13;0;0
+online dataset;121;No;Day;7;45;1;44;10;7;-4;8;3;7;13;0;0
+online dataset;121;No;Day;7;46;0;34;3;4;2;15;5;5;0;0;0
+online dataset;122;No;Day;3;54;2;61;10;3;8;0;0;0;40;0;0
+online dataset;122;No;Day;3;56;1;50;10;2;10;24;4;0;0;0;0
+online dataset;122;No;Day;3;45;0;48;15;2;-2;14;6;12;1;0;0
+online dataset;123;No;Day;3;54;0;49;10;1;-5;9;3;6;25;0;0
+online dataset;123;No;Day;3;56;2;66;3;6;18;25;5;9;0;0;0
+online dataset;123;No;Day;3;45;1;55;10;3;5;12;0;8;17;0;0
+online dataset;124;No;Day;3;54;0;47;7;2;-5;28;3;8;4;0;0
+online dataset;124;No;Day;3;56;1;54;3;1;18;16;3;9;4;0;0
+online dataset;124;No;Day;3;45;2;56;3;3;5;11;2;7;25;0;0
+online dataset;125;No;Day;3;64;1;49;15;1;-4;12;0;0;25;0;0
+online dataset;125;No;Day;3;46;2;62;10;5;18;15;8;6;0;0;0
+online dataset;125;No;Day;3;45;0;48;3;1;2;10;0;14;18;0;0
+online dataset;126;No;Day;3;46;2;54;10;0;14;18;0;12;0;0;0
+online dataset;126;No;Day;3;64;0;41;10;2;7;2;0;0;20;0;0
+online dataset;126;No;Day;3;45;1;52;10;3;-3;27;3;8;4;0;0
+online dataset;127;No;Day;3;46;0;53;5;2;-5;25;0;22;4;0;0
+online dataset;127;No;Day;3;64;1;56;3;4;8;0;3;10;28;0;0
+online dataset;127;No;Day;3;45;2;71;20;1;15;24;4;7;0;0;0
+online dataset;128;No;Day;3;46;2;51;5;2;9;9;0;22;4;0;0
+online dataset;128;No;Day;3;64;1;49;7;5;0;24;0;9;4;0;0
+online dataset;128;No;Day;3;45;0;48;20;0;3;16;4;0;5;0;0
+online dataset;129;No;Day;3;46;2;58;10;3;15;20;0;0;10;0;0
+online dataset;129;No;Day;3;64;0;37;10;2;-2;9;0;0;18;0;0
+online dataset;129;No;Day;3;45;1;54;10;2;5;8;0;19;10;0;0
+online dataset;130;No;Day;3;64;0;41;20;2;4;8;3;0;4;0;0
+online dataset;130;No;Day;3;46;2;63;3;3;14;23;0;10;10;0;0
+online dataset;130;No;Day;3;45;1;57;5;3;-2;10;3;17;21;0;0
+online dataset;131;No;Day;4;65;0;47;15;2;-3;14;8;11;0;0;0
+online dataset;131;No;Day;4;45;1;49;10;4;8;7;0;7;13;0;0
+online dataset;131;No;Day;4;46;2;54;10;3;12;16;3;0;10;0;0
+online dataset;131;No;Day;4;64;1;51;10;2;5;19;4;7;4;0;0
+online dataset;132;No;Day;4;46;2;58;10;2;18;16;8;4;0;0;0
+online dataset;132;No;Day;4;64;0;48;3;2;4;24;0;6;9;0;0
+online dataset;132;No;Day;4;45;1;49;10;5;0;8;4;9;13;0;0
+online dataset;132;No;Day;4;65;1;52;10;3;2;13;2;9;13;0;0
+online dataset;133;No;Day;4;65;1;56;7;1;8;3;3;5;29;0;0
+online dataset;133;No;Day;4;64;1;55;10;3;-4;26;0;10;10;0;0
+online dataset;133;No;Day;4;46;2;64;20;3;10;6;6;19;0;0;0
+online dataset;133;No;Day;4;45;0;53;3;5;9;15;3;9;9;0;0
+online dataset;134;No;Day;4;45;1;58;3;6;-4;6;3;19;25;0;0
+online dataset;134;No;Day;4;65;0;46;15;2;4;13;12;0;0;0;0
+online dataset;134;No;Day;4;64;1;58;10;4;9;6;4;7;18;0;0
+online dataset;134;No;Day;4;46;2;68;5;5;15;30;0;13;0;0;0
+online dataset;135;No;Day;7;45;1;52;10;3;14;9;9;7;0;0;0
+online dataset;135;No;Day;7;46;1;45;3;2;1;29;0;8;2;0;0
+online dataset;135;No;Day;7;65;2;59;10;3;10;28;0;7;1;0;0
+online dataset;135;No;Day;7;66;1;46;8;3;-5;12;5;13;10;0;0
+online dataset;135;No;Day;7;67;1;38;3;3;18;3;11;0;0;0;0
+online dataset;135;No;Day;7;68;1;39;3;4;-5;15;0;6;16;0;0
+online dataset;135;No;Day;7;69;0;31;3;8;7;3;5;5;0;0;0
+online dataset;136;No;Day;7;45;2;49;10;2;-1;6;0;22;10;0;0
+online dataset;136;No;Day;7;46;1;45;10;2;15;18;0;0;0;0;0
+online dataset;136;No;Day;7;64;1;48;15;3;3;15;4;8;0;0;0
+online dataset;136;No;Day;7;66;0;38;10;9;-1;12;3;0;5;0;0
+online dataset;136;No;Day;7;67;1;41;10;9;1;8;9;0;4;0;0
+online dataset;136;No;Day;7;68;1;39;3;1;10;2;0;0;23;0;0
+online dataset;136;No;Day;7;69;1;43;0;2;-1;24;3;5;10;0;0
+online dataset;139;No;Day;5;48;2;65;10;5;15;6;10;9;10;0;0
+online dataset;139;No;Day;5;70;1;46;10;5;-5;24;3;8;1;0;0
+online dataset;139;No;Day;5;54;1;54;10;6;8;24;0;6;0;0;0
+online dataset;139;No;Day;5;56;1;43;10;4;7;3;6;0;13;0;0
+online dataset;139;No;Day;5;45;0;36;10;2;-1;9;0;0;16;0;0
+online dataset;140;No;Day;6;45;2;57;10;7;-3;15;0;15;13;0;0
+online dataset;140;No;Day;6;68;1;54;10;4;8;8;8;6;10;0;0
+online dataset;140;No;Day;6;64;1;49;20;2;1;16;6;0;4;0;0
+online dataset;140;No;Day;6;66;1;43;10;5;7;6;8;7;0;0;0
+online dataset;140;No;Day;6;67;0;33;7;8;9;4;3;0;2;0;0
+online dataset;140;No;Day;6;46;1;53;10;3;12;18;4;6;0;0;0
+online dataset;141;No;Day;6;67;1;39;10;4;7;7;4;7;0;0;0
+online dataset;141;No;Day;6;69;0;35;3;0;-4;0;0;0;36;0;0
+online dataset;141;No;Day;6;68;1;45;10;2;4;20;4;0;5;0;0
+online dataset;141;No;Day;6;65;1;60;5;5;14;16;2;8;10;0;0
+online dataset;141;No;Day;6;66;1;44;10;4;-6;17;4;5;10;0;0
+online dataset;141;No;Day;6;46;2;71;20;4;17;8;4;18;0;0;0
+online dataset;142;No;Day;6;67;1;48;3;5;3;0;5;8;24;0;0
+online dataset;142;No;Day;6;69;2;50;10;5;7;21;6;0;1;0;0
+online dataset;142;No;Day;6;68;1;44;10;3;3;25;3;0;0;0;0
+online dataset;142;No;Day;6;65;1;47;15;3;5;6;0;0;18;0;0
+online dataset;142;No;Day;6;66;0;41;5;4;2;0;4;16;10;0;0
+online dataset;142;No;Day;6;46;2;50;3;0;16;4;0;23;4;0;0
+online dataset;143;No;Day;5;67;1;43;7;4;7;15;0;0;10;0;0
+online dataset;143;No;Day;5;69;2;59;3;0;17;14;3;13;9;0;0
+online dataset;143;No;Day;5;68;0;40;13;4;-5;23;3;0;2;0;0
+online dataset;143;No;Day;5;66;1;55;10;5;8;0;3;28;1;0;0
+online dataset;143;No;Day;5;45;1;50;10;2;-5;21;4;0;18;0;0
+online dataset;144;No;Day;5;67;1;43;10;3;11;6;4;0;9;0;0
+online dataset;144;No;Day;5;69;2;64;10;2;12;17;0;10;13;0;0
+online dataset;144;No;Day;5;68;1;52;10;4;-3;23;2;6;10;0;0
+online dataset;144;No;Day;5;66;0;42;10;5;0;9;9;7;2;0;0
+online dataset;144;No;Day;5;45;1;48;20;4;-2;18;4;4;0;0;0
+online dataset;145;No;Day;6;46;1;59;5;2;18;5;4;24;1;0;0
+online dataset;145;No;Day;6;69;0;41;10;1;0;14;3;0;13;0;0
+online dataset;145;No;Day;6;67;1;52;20;5;3;0;4;4;16;0;0
+online dataset;145;No;Day;6;68;1;47;10;8;-1;15;5;0;10;0;0
+online dataset;145;No;Day;6;66;2;63;7;19;15;9;4;0;9;0;0
+online dataset;145;No;Day;6;45;1;43;10;4;-5;21;3;9;1;0;0
+online dataset;146;No;Day;6;46;2;58;7;8;7;19;3;14;0;0;0
+online dataset;146;No;Day;6;69;1;51;10;3;-5;17;0;8;18;0;0
+online dataset;146;No;Day;6;67;1;58;10;2;18;17;4;6;1;0;0
+online dataset;146;No;Day;6;68;1;44;13;5;-3;11;5;0;13;0;0
+online dataset;146;No;Day;6;66;0;39;10;3;-2;0;4;3;21;0;0
+online dataset;146;No;Day;6;45;1;56;5;3;13;13;4;8;10;0;0
+online dataset;147;No;Day;5;46;2;61;10;7;10;21;3;10;0;0;0
+online dataset;147;No;Day;5;67;0;45;10;3;3;8;0;0;21;0;0
+online dataset;147;No;Day;5;68;1;49;10;2;-3;19;0;8;13;0;0
+online dataset;147;No;Day;5;69;1;46;10;3;15;10;4;0;4;0;0
+online dataset;147;No;Day;5;45;1;46;20;6;-1;13;8;0;0;0;0
+online dataset;148;No;Day;6;46;1;48;7;10;5;6;6;14;0;0;0
+online dataset;148;No;Day;6;67;0;45;10;3;7;0;0;7;18;0;0
+online dataset;148;No;Day;6;68;2;56;20;10;-3;21;8;0;0;0;0
+online dataset;148;No;Day;6;69;1;52;10;3;4;22;3;9;1;0;0
+online dataset;148;No;Day;6;66;2;56;7;3;18;5;5;8;10;0;0
+online dataset;148;No;Day;6;45;1;49;5;2;-5;26;3;8;10;0;0
+hand reported games_1;149;No;Day;5;A;0;44;10;5;-3;12;14;6;0;0;0
+hand reported games_1;149;No;Day;5;L;1;49;10;4;7;9;0;9;10;0;0
+hand reported games_1;149;No;Day;5;F;2;56;10;6;15;9;3;13;0;0;0
+hand reported games_1;149;No;Day;5;C;1;44;0;4;8;18;3;10;1;0;0
+hand reported games_1;149;No;Day;5;N;1;46;10;3;-3;20;0;0;16;0;0
+hand reported games_1;150;No;Day;4;N;0;29;3;4;0;3;5;9;5;0;0
+hand reported games_1;150;No;Day;4;A;1;45;10;1;0;8;0;13;13;0;0
+hand reported games_1;150;No;Day;4;F;1;45;3;6;4;5;5;9;13;0;0
+hand reported games_1;150;No;Day;4;L;2;47;10;4;14;6;3;0;10;0;0
+hand reported games_1;151;No;Day;3;R;1;50;15;1;12;9;4;9;0;0;0
+hand reported games_1;151;No;Day;3;N;2;54;10;9;12;18;0;5;0;0;0
+hand reported games_1;151;No;Day;3;A;0;44;10;6;-6;15;9;6;4;0;0
+hand reported games_1;152;No;Night;4;F;1;40;3;0;2;16;4;15;0;0;0
+hand reported games_1;152;No;Night;4;L;1;38;3;1;7;3;0;6;18;0;0
+hand reported games_1;152;No;Night;4;N;0;36;0;3;3;24;5;0;1;0;0
+hand reported games_1;152;No;Night;4;A;2;45;10;5;6;12;2;0;10;0;0
+hand reported games_1;153;No;Day;3;L;2;55;15;3;11;8;0;16;2;0;0
+hand reported games_1;153;No;Day;3;A;0;49;10;3;-1;11;7;6;13;0;0
+hand reported games_1;153;No;Day;3;N;1;52;10;6;9;23;4;0;0;0;0
+hand reported games_1;154;No;Day;4;L;2;57;10;4;16;7;3;7;10;0;0
+hand reported games_1;154;No;Day;4;N;1;48;10;5;8;20;5;0;0;0;0
+hand reported games_1;154;No;Day;4;A;0;36;10;1;6;3;4;7;5;0;0
+hand reported games_1;154;No;Day;4;F;1;46;10;5;-6;20;0;17;0;0;0
+hand reported games_1;155;No;Day;3;L;1;50;10;3;8;14;0;15;0;0;0
+hand reported games_1;155;No;Day;3;N;0;45;10;3;1;9;3;6;13;0;0
+hand reported games_1;155;No;Day;3;A;2;50;10;4;7;19;3;6;1;0;0
+hand reported games_1;156;No;Day;4;F;1;47;3;4;-6;10;5;0;31;0;0
+hand reported games_1;156;No;Day;4;L;1;58;10;4;15;0;5;22;2;0;0
+hand reported games_1;156;No;Day;4;A;2;68;15;5;17;13;9;0;9;0;0
+hand reported games_1;156;No;Day;4;N;0;38;10;5;-3;10;5;11;0;0;0
+hand reported games_1;157;No;Day;3;N;0;45;10;2;1;14;2;16;0;0;0
+hand reported games_1;157;No;Day;3;L;2;61;3;3;12;11;0;7;25;0;0
+hand reported games_1;157;No;Day;3;A;1;46;10;8;1;19;3;0;5;0;0
+hand reported games_1;158;No;Day;4;F;1;51;10;2;14;11;7;7;0;0;0
+hand reported games_1;158;No;Day;4;L;1;48;10;4;10;8;5;10;1;0;0
+hand reported games_1;158;No;Day;4;A;2;51;10;3;6;3;3;0;26;0;0
+hand reported games_1;158;No;Day;4;N;0;39;10;3;-6;14;0;8;10;0;0
+hand reported games_1;159;No;Day;4;F;1;49;10;8;-2;14;8;11;0;0;0
+hand reported games_1;159;No;Day;4;L;2;58;15;6;16;14;0;7;0;0;0
+hand reported games_1;159;No;Day;4;A;1;51;10;1;11;8;3;0;18;0;0
+hand reported games_1;159;No;Day;4;N;0;33;10;1;-5;12;4;10;1;0;0
+hand reported games_1;160;No;Day;4;F;1;50;15;4;-6;21;0;16;0;0;0
+hand reported games_1;160;No;Day;4;L;0;39;10;6;6;13;3;0;1;0;0
+hand reported games_1;160;No;Day;4;A;2;54;10;0;6;7;0;0;31;0;0
+hand reported games_1;160;No;Day;4;N;1;49;10;5;18;11;5;0;0;0;0
+hand reported games_1;161;No;Day;4;F;1;49;10;3;3;12;0;21;0;0;0
+hand reported games_1;161;No;Day;4;L;2;49;10;8;9;13;9;0;0;0;0
+hand reported games_1;161;No;Day;4;A;0;29;3;1;12;8;0;0;5;0;0
+hand reported games_1;161;No;Day;4;N;1;36;10;4;-4;9;4;0;13;0;0
+hand reported games_1;162;No;Day;4;F;1;47;10;4;-1;11;6;7;10;0;0
+hand reported games_1;162;No;Day;4;L;0;39;10;8;2;14;4;0;1;0;0
+hand reported games_1;162;No;Day;4;A;1;46;15;4;-3;14;4;8;4;0;0
+hand reported games_1;162;No;Day;4;N;2;55;10;4;18;6;7;0;10;0;0
+hand reported games_1;163;No;Day;4;F;2;49;10;1;10;13;3;12;0;0;0
+hand reported games_1;163;No;Day;4;L;1;40;10;8;8;10;4;0;0;0;0
+hand reported games_1;163;No;Day;4;A;0;33;10;5;-3;4;0;0;17;0;0
+hand reported games_1;163;No;Day;4;N;1;35;10;1;10;7;0;7;0;0;0
+hand reported games_1;164;No;Day;3;F;0;49;10;3;3;20;0;13;0;0;0
+hand reported games_1;164;No;Day;3;L;1;52;10;0;-3;10;3;22;10;0;0
+hand reported games_1;164;No;Day;3;A;2;53;10;1;16;15;7;0;4;0;0
+hand reported games_1;165;No;Day;3;L;2;56;10;1;14;8;0;13;10;0;0
+hand reported games_1;165;No;Day;3;A;1;53;10;5;-3;24;6;7;4;0;0
+hand reported games_1;165;No;Day;3;N;0;50;10;3;7;12;5;0;13;0;0
+hand reported games_1;166;No;Day;4;F;2;54;10;4;17;5;4;14;0;0;0
+hand reported games_1;166;No;Day;4;L;1;39;15;4;-2;17;0;5;0;0;0
+hand reported games_1;166;No;Day;4;A;0;31;10;0;-6;4;4;9;10;0;0
+hand reported games_1;166;No;Day;4;N;1;45;10;6;9;16;3;0;1;0;0
+hand reported games_1;167;No;Day;4;F;1;49;10;2;-4;10;0;0;31;0;0
+hand reported games_1;167;No;Day;4;L;2;54;10;4;11;8;6;15;0;0;0
+hand reported games_1;167;No;Day;4;A;0;40;3;2;5;4;8;0;18;0;0
+hand reported games_1;167;No;Day;4;N;1;40;10;7;5;13;5;0;0;0;0
+hand reported games_1;168;No;Day;4;F;1;51;10;7;0;23;4;7;0;0;0
+hand reported games_1;168;No;Day;4;L;2;54;10;2;1;13;4;24;0;0;0
+hand reported games_1;168;No;Day;4;A;0;46;10;0;7;3;0;0;26;0;0
+hand reported games_1;168;No;Day;4;N;1;51;10;8;16;6;7;4;0;0;0
+hand reported games_1;169;No;Day;4;F;1;51;15;3;-6;18;4;17;0;0;0
+hand reported games_1;169;No;Day;4;L;2;60;10;1;7;8;0;8;26;0;0
+hand reported games_1;169;No;Day;4;A;0;47;10;3;7;22;4;0;1;0;0
+hand reported games_1;169;No;Day;4;N;1;52;10;6;16;12;3;5;0;0;0
+hand reported games_1;170;No;Day;4;F;2;50;10;6;14;15;4;0;1;0;0
+hand reported games_1;170;No;Day;4;L;1;48;10;7;4;9;3;15;0;0;0
+hand reported games_1;170;No;Day;4;A;0;42;10;1;7;18;5;1;0;0;0
+hand reported games_1;170;No;Day;4;N;1;44;15;1;-3;13;2;16;0;0;0
+hand reported games_1;171;No;Day;4;F;1;49;10;3;15;0;3;18;0;0;0
+hand reported games_1;171;No;Day;4;L;1;42;10;0;-4;6;0;12;18;0;0
+hand reported games_1;171;No;Day;4;A;2;51;10;2;6;26;0;7;0;0;0
+hand reported games_1;171;No;Day;4;N;0;37;3;1;5;12;0;0;16;0;0
+hand reported games_1;172;No;Day;5;F;1;49;10;10;-3;6;12;14;0;0;0
+hand reported games_1;172;No;Day;5;L;1;51;3;7;-4;6;0;13;26;0;0
+hand reported games_1;172;No;Day;5;A;2;54;10;5;16;0;6;7;10;0;0
+hand reported games_1;172;No;Day;5;N;0;47;10;0;17;16;3;0;1;0;0
+hand reported games_1;172;No;Day;5;E;1;47;10;4;4;9;0;7;13;0;0
+hand reported games_1;173;No;Day;4;E;1;43;10;3;8;0;9;0;13;0;0
+hand reported games_1;173;No;Day;4;L;0;38;10;4;8;6;0;0;10;0;0
+hand reported games_1;173;No;Day;4;A;1;45;10;2;3;17;3;9;1;0;0
+hand reported games_1;173;No;Day;4;N;2;53;15;5;-3;22;6;8;0;0;0
+hand reported games_1;174;No;Day;4;F;0;43;10;8;-6;21;6;4;0;0;0
+hand reported games_1;174;No;Day;4;L;2;53;10;2;12;13;0;0;16;0;0
+hand reported games_1;174;No;Day;4;A;1;44;10;1;12;10;3;7;1;0;0
+hand reported games_1;174;No;Day;4;N;1;44;10;5;6;12;2;8;1;0;0
+hand reported games_1;175;No;Day;4;F;1;54;15;2;17;14;2;4;0;0;0
+hand reported games_1;175;No;Day;4;L;0;38;10;1;-4;22;0;5;4;0;0
+hand reported games_1;175;No;Day;4;A;2;54;10;8;-6;10;6;0;26;0;0
+hand reported games_1;175;No;Day;4;N;1;50;10;4;17;9;3;7;0;0;0
+hand reported games_1;176;No;Night;4;F;1;50;7;7;16;12;0;7;1;0;0
+hand reported games_1;176;No;Night;4;L;0;37;3;1;-2;26;5;0;4;0;0
+hand reported games_1;176;No;Night;4;A;1;38;20;3;-6;14;3;0;4;0;0
+hand reported games_1;176;No;Night;4;N;2;59;7;3;16;14;3;15;1;0;0
+hand reported games_1;177;No;Day;5;F;2;56;10;1;6;3;5;22;9;0;0
+hand reported games_1;177;No;Day;5;L;0;37;10;5;4;13;4;0;1;0;0
+hand reported games_1;177;No;Day;5;A;1;53;10;5;-4;11;0;13;18;0;0
+hand reported games_1;177;No;Day;5;N;1;45;10;3;7;12;3;0;10;0;0
+hand reported games_1;177;No;Day;5;C;1;49;15;7;9;11;7;0;0;0;0
+hand reported games_1;178;No;Night;5;F;1;55;3;6;-6;13;0;8;31;0;0
+hand reported games_1;178;No;Night;5;L;1;58;10;3;9;20;0;12;4;0;0
+hand reported games_1;178;No;Night;5;A;1;60;20;2;6;14;9;9;0;0;0
+hand reported games_1;178;No;Night;5;N;2;67;7;6;18;10;7;19;0;0;0
+hand reported games_1;178;No;Night;5;C;0;43;0;2;-3;13;0;0;31;0;0
+hand reported games_1;179;No;Night;5;F;0;35;10;5;-5;13;4;8;0;0;0
+hand reported games_1;179;No;Night;5;L;1;56;7;4;9;30;0;6;0;0;0
+hand reported games_1;179;No;Night;5;A;2;60;0;5;6;8;10;5;26;0;0
+hand reported games_1;179;No;Night;5;N;1;46;20;3;15;0;7;0;1;0;0
+hand reported games_1;179;No;Night;5;C;1;44;10;4;-3;17;0;15;1;0;0
+hand reported games_1;180;No;Night;5;F;2;57;10;12;12;0;0;23;0;0;0
+hand reported games_1;180;No;Night;5;L;0;40;20;6;-4;0;8;0;10;0;0
+hand reported games_1;180;No;Night;5;A;1;44;10;4;-5;25;0;0;10;0;0
+hand reported games_1;180;No;Night;5;N;1;49;0;6;8;22;3;0;10;0;0
+hand reported games_1;180;No;Night;5;C;1;41;7;1;12;11;4;5;1;0;0
+hand reported games_1;181;No;Night;5;F;1;49;15;4;-5;20;7;8;0;0;0
+hand reported games_1;181;No;Night;5;L;1;56;10;4;7;0;0;9;26;0;0
+hand reported games_1;181;No;Night;5;A;1;52;10;1;7;12;4;8;10;0;0
+hand reported games_1;181;No;Night;5;N;0;46;10;6;2;7;5;6;10;0;0
+hand reported games_1;181;No;Night;5;C;2;67;10;5;17;20;8;7;0;0;0
+hand reported games_1;182;No;Day;4;F;1;52;15;1;2;6;4;24;0;0;0
+hand reported games_1;182;No;Day;4;E;1;47;10;7;1;17;3;8;1;0;0
+hand reported games_1;182;No;Day;4;L;2;54;10;6;7;19;3;0;9;0;0
+hand reported games_1;182;No;Day;4;L;0;45;3;1;8;16;4;12;1;0;0
+hand reported games_1;183;No;Day;7;C;1;52;10;3;5;15;3;0;16;0;0
+hand reported games_1;183;No;Day;7;L;2;62;10;3;18;7;0;22;2;0;0
+hand reported games_1;183;No;Day;7;E;1;48;15;6;-2;12;9;8;0;0;0
+hand reported games_1;183;No;Day;7;F;1;55;10;6;4;24;4;7;0;0;0
+hand reported games_1;183;No;Day;7;R;0;37;10;1;6;15;0;0;5;0;0
+hand reported games_1;183;No;Day;7;N;1;53;10;7;10;13;8;5;0;0;0
+hand reported games_1;183;No;Day;7;A;1;47;10;3;-5;8;0;0;31;0;0
+hand reported games_1;184;No;Day;4;F;2;59;10;6;14;15;8;6;0;0;0
+hand reported games_1;184;No;Day;4;L;1;47;10;3;-3;15;5;7;10;0;0
+hand reported games_1;184;No;Day;4;A;1;49;10;4;-6;7;3;0;31;0;0
+hand reported games_1;184;No;Day;4;N;0;43;3;6;17;11;4;0;2;0;0
+hand reported games_1;185;No;Night;4;F;1;51;10;10;2;11;8;10;0;0;0
+hand reported games_1;185;No;Night;4;L;0;46;7;3;3;12;0;8;13;0;0
+hand reported games_1;185;No;Night;4;A;2;52;7;3;2;16;5;18;1;0;0
+hand reported games_1;185;No;Night;4;N;1;49;3;4;9;23;0;0;10;0;0
+hand reported games_1;186;No;Day;4;F;1;46;10;2;-4;5;0;32;1;0;0
+hand reported games_1;186;No;Day;4;L;2;49;10;6;10;6;0;7;10;0;0
+hand reported games_1;186;No;Day;4;A;1;49;15;1;12;10;7;0;4;0;0
+hand reported games_1;186;No;Day;4;N;0;42;10;6;-2;25;3;0;0;0;0
+hand reported games_1;187;No;Day;5;F;0;36;10;3;10;0;5;7;1;0;0
+hand reported games_1;187;No;Day;5;L;2;58;10;6;13;10;0;9;10;0;0
+hand reported games_1;187;No;Day;5;A;1;47;10;3;7;14;3;0;10;0;0
+hand reported games_1;187;No;Day;5;N;1;39;15;4;-4;22;2;0;0;0;0
+hand reported games_1;187;No;Day;5;E;1;50;10;6;2;12;6;14;0;0;0
+hand reported games_1;188;No;Night;5;F;1;46;20;1;-5;0;10;20;0;0;0
+hand reported games_1;188;No;Night;5;L;0;42;0;2;6;14;2;0;18;0;0
+hand reported games_1;188;No;Night;5;A;1;57;10;9;6;9;6;16;1;0;0
+hand reported games_1;188;No;Night;5;N;1;59;7;7;18;21;6;0;0;0;0
+hand reported games_1;188;No;Night;5;E;2;63;3;2;5;17;0;0;36;0;0
+hand reported games_1;189;No;Day;5;F;1;49;10;7;2;4;7;18;1;0;0
+hand reported games_1;189;No;Day;5;L;0;37;15;3;-5;8;0;6;10;0;0
+hand reported games_1;189;No;Day;5;A;1;49;10;0;0;25;0;9;5;0;0
+hand reported games_1;189;No;Day;5;N;2;58;10;5;13;9;4;7;10;0;0
+hand reported games_1;189;No;Day;5;E;1;56;10;6;16;11;8;4;1;0;0
+hand reported games_1;190;No;Night;5;F;2;63;10;7;14;10;6;16;0;0;0
+hand reported games_1;190;No;Night;5;L;1;57;10;2;6;13;0;16;10;0;0
+hand reported games_1;190;No;Night;5;A;0;44;20;2;-3;15;4;4;2;0;0
+hand reported games_1;190;No;Night;5;N;1;55;7;10;16;12;10;0;0;0;0
+hand reported games_1;190;No;Night;5;E;1;56;0;4;-3;11;0;6;38;0;0
+hand reported games_1;191;No;Night;5;F;1;65;0;1;16;6;4;0;38;0;0
+hand reported games_1;191;No;Night;5;L;2;69;20;9;11;8;6;15;0;0;0
+hand reported games_1;191;No;Night;5;A;0;37;7;9;-3;10;5;0;9;0;0
+hand reported games_1;191;No;Night;5;N;1;50;3;0;8;21;2;16;0;0;0
+hand reported games_1;191;No;Night;5;C;1;41;10;3;-5;16;0;17;0;0;0
+hand reported games_1;192;No;Day;5;F;1;56;15;3;2;15;8;13;0;0;0
+hand reported games_1;192;No;Day;5;L;1;50;3;4;4;8;2;8;21;0;0
+hand reported games_1;192;No;Day;5;A;0;34;10;1;0;13;0;0;10;0;0
+hand reported games_1;192;No;Day;5;N;1;46;10;1;17;18;0;0;0;0;0
+hand reported games_1;192;No;Day;5;C;2;57;10;4;8;18;0;15;2;0;0
+hand reported games_1;193;No;Night;4;F;2;54;7;3;2;24;3;14;1;0;0
+hand reported games_1;193;No;Night;4;L;1;42;10;2;0;0;4;16;10;0;0
+hand reported games_1;193;No;Night;4;A;0;41;3;4;4;14;3;0;13;0;0
+hand reported games_1;193;No;Night;4;N;1;49;20;3;13;13;0;0;0;0;0
+hand reported games_1;194;No;Day;4;F;2;51;10;5;9;18;3;6;0;0;0
+hand reported games_1;194;No;Day;4;L;1;50;15;4;-5;11;0;0;25;0;0
+hand reported games_1;194;No;Day;4;A;0;48;10;1;9;0;3;15;10;0;0
+hand reported games_1;194;No;Day;4;N;1;49;10;3;5;18;3;10;0;0;0
+hand reported games_1;195;No;Night;4;C;1;49;7;5;-1;27;5;6;0;0;0
+hand reported games_1;195;No;Night;4;L;0;41;3;3;4;17;8;6;0;0;0
+hand reported games_1;195;No;Night;4;N;1;49;0;8;14;14;0;12;1;0;0
+hand reported games_1;195;No;Night;4;F;2;55;10;3;-1;0;0;0;43;0;0
+hand reported games_1;196;No;Day;3;N;1;56;10;2;13;11;3;15;2;0;0
+hand reported games_1;196;No;Day;3;A;2;62;10;4;8;14;0;0;26;0;0
+hand reported games_1;196;No;Day;3;L;0;48;10;2;-3;11;4;14;10;0;0
+hand reported games_1;197;No;Day;6;F;1;45;10;5;5;15;0;0;10;0;0
+hand reported games_1;197;No;Day;6;L;0;37;10;2;-3;7;5;6;10;0;0
+hand reported games_1;197;No;Day;6;A;1;46;10;1;12;18;0;4;1;0;0
+hand reported games_1;197;No;Day;6;N;1;41;3;8;14;10;6;0;0;0;0
+hand reported games_1;197;No;Day;6;C;1;46;15;1;-1;15;5;11;0;0;0
+hand reported games_1;197;No;Day;6;E;2;53;10;6;-1;7;0;0;31;0;0
+hand reported games_1;198;No;Night;6;F;1;47;10;3;1;10;9;14;0;0;0
+hand reported games_1;198;No;Night;6;L;0;42;10;6;0;23;3;0;0;0;0
+hand reported games_1;198;No;Night;6;A;1;52;7;1;10;13;3;8;10;0;0
+hand reported games_1;198;No;Night;6;N;1;55;7;7;18;14;2;7;0;0;0
+hand reported games_1;198;No;Night;6;C;2;65;0;0;-3;8;0;5;55;0;0
+hand reported games_1;198;No;Night;6;E;1;57;20;5;3;23;0;6;0;0;0
+hand reported games_1;199;No;Night;6;F;1;50;10;8;-3;16;6;13;0;0;0
+hand reported games_1;199;No;Night;6;L;0;43;3;2;4;10;3;8;13;0;0
+hand reported games_1;199;No;Night;6;A;2;57;7;3;13;17;4;0;13;0;0
+hand reported games_1;199;No;Night;6;N;1;48;10;8;3;11;3;13;0;0;0
+hand reported games_1;199;No;Night;6;C;1;55;7;2;15;20;0;10;1;0;0
+hand reported games_1;199;No;Night;6;E;1;47;0;8;-2;6;4;5;26;0;0
+hand reported games_1;200;No;Day;7;F;1;54;10;3;2;11;4;14;10;0;0
+hand reported games_1;200;No;Day;7;C;1;52;10;4;15;8;0;15;0;0;0
+hand reported games_1;200;No;Day;7;L;2;64;15;2;6;29;3;9;0;0;0
+hand reported games_1;200;No;Day;7;E;1;51;10;2;-3;0;6;0;36;0;0
+hand reported games_1;200;No;Day;7;E;1;49;10;9;2;9;4;0;15;0;0
+hand reported games_1;200;No;Day;7;N;0;37;10;1;15;11;0;0;0;0;0
+hand reported games_1;200;No;Day;7;A;1;37;0;5;1;13;0;14;4;0;0
+hand reported games_1;201;No;Day;4;C;0;42;10;4;-4;17;0;15;0;0;0
+hand reported games_1;201;No;Day;4;A;2;51;10;0;18;19;4;0;0;0;0
+hand reported games_1;201;No;Day;4;L;1;44;15;0;4;14;0;9;2;0;0
+hand reported games_1;201;No;Day;4;F;1;49;10;15;0;0;9;14;1;0;0
+hand reported games_1;202;No;Day;6;C;1;49;10;4;-5;23;5;12;0;0;0
+hand reported games_1;202;No;Day;6;R;1;59;10;8;16;25;0;0;0;0;0
+hand reported games_1;202;No;Day;6;C;1;46;15;0;0;3;3;0;25;0;0
+hand reported games_1;202;No;Day;6;R;2;60;10;8;7;22;4;9;0;0;0
+hand reported games_1;202;No;Day;6;E;0;44;3;2;1;7;4;14;13;0;0
+hand reported games_1;202;No;Day;6;L;1;57;10;3;17;9;0;8;10;0;0
+hand reported games_1;203;No;Night;7;R;1;42;10;5;1;23;3;0;0;0;0
+hand reported games_1;203;No;Night;7;C;2;59;7;6;15;15;3;13;0;0;0
+hand reported games_1;203;No;Night;7;R;1;39;20;2;1;13;3;0;0;0;0
+hand reported games_1;203;No;Night;7;C;1;42;10;0;2;5;3;6;16;0;0
+hand reported games_1;203;No;Night;7;R;1;38;7;6;7;6;0;12;0;0;0
+hand reported games_1;203;No;Night;7;F;0;33;2;5;10;6;0;5;5;0;0
+hand reported games_1;203;No;Night;7;E;1;58;0;1;2;6;1;0;48;0;0
+hand reported games_1;204;Cities;Day;4;F;1;61;10;3;9;13;5;7;0;14;0
+hand reported games_1;204;Cities;Day;4;R;0;56;10;3;-3;7;7;7;13;12;0
+hand reported games_1;204;Cities;Day;4;L;1;57;14;4;5;25;9;0;0;0;0
+hand reported games_1;204;Cities;Day;4;E;2;65;17;0;6;7;0;16;18;1;0
+hand reported games_1;205;No;Day;4;F;1;54;3;2;-6;0;0;0;55;0;0
+hand reported games_1;205;No;Day;4;C;2;64;10;4;11;13;3;23;0;0;0
+hand reported games_1;205;No;Day;4;N;0;39;10;9;2;9;9;0;0;0;0
+hand reported games_1;205;No;Day;4;L;1;55;10;3;17;10;5;9;1;0;0
+hand reported games_1;206;Leaders;Night;4;F;1;58;10;4;-3;21;0;22;0;0;4
+hand reported games_1;206;Leaders;Night;4;L;2;62;6;4;-3;0;7;0;35;0;13
+hand reported games_1;206;Leaders;Night;4;A;0;56;20;2;11;6;4;7;1;0;5
+hand reported games_1;206;Leaders;Night;4;N;1;61;0;2;13;14;4;6;0;0;22
+hand reported games_1;207;No;Day;4;C;0;48;10;3;-5;13;0;18;9;0;0
+hand reported games_1;207;No;Day;4;L;1;51;10;6;15;17;3;0;0;0;0
+hand reported games_1;207;No;Day;4;E;2;63;10;1;8;0;0;8;36;0;0
+hand reported games_1;207;No;Day;4;N;1;53;10;1;4;26;2;6;4;0;0
+hand reported games_1;208;Leaders;Day;4;E;2;64;10;10;14;0;5;0;16;0;9
+hand reported games_1;208;Leaders;Day;4;L;1;55;16;2;-6;10;4;12;10;0;7
+hand reported games_1;208;Leaders;Day;4;A;0;40;10;1;-3;9;4;0;10;0;9
+hand reported games_1;208;Leaders;Day;4;N;1;62;10;0;15;26;0;10;1;0;0
+hand reported games_1;209;No;Night;4;C;1;46;10;6;-2;8;0;14;10;0;0
+hand reported games_1;209;No;Night;4;L;0;36;7;4;-2;6;3;0;18;0;0
+hand reported games_1;209;No;Night;4;E;2;54;7;1;8;27;0;6;5;0;0
+hand reported games_1;209;No;Night;4;N;1;48;20;4;8;8;4;4;0;0;0
+hand reported games_1;210;Cities / Leaders;Day;4;C;1;72;17;1;13;15;14;0;1;8;3
+hand reported games_1;210;Cities / Leaders;Day;4;L;0;62;14;3;-2;10;0;7;26;4;0
+hand reported games_1;210;Cities / Leaders;Day;4;F;2;81;10;6;1;17;7;26;0;2;12
+hand reported games_1;210;Cities / Leaders;Day;4;N;1;76;10;3;9;15;0;7;13;8;11
+hand reported games_1;211;No;Night;4;F;2;62;20;3;17;8;5;9;0;0;0
+hand reported games_1;211;No;Night;4;L;1;53;0;3;-1;7;6;0;38;0;0
+hand reported games_1;211;No;Night;4;A;0;39;10;2;4;18;3;0;2;0;0
+hand reported games_1;211;No;Night;4;N;1;49;3;5;-2;24;0;19;0;0;0
+hand reported games_1;212;No;Night;4;C;2;53;10;6;13;6;8;10;0;0;0
+hand reported games_1;212;No;Night;4;F;1;51;10;7;3;28;3;0;0;0;0
+hand reported games_1;212;No;Night;4;N;1;39;20;0;7;9;0;2;1;0;0
+hand reported games_1;212;No;Night;4;L;0;37;3;3;-3;5;3;0;26;0;0
+hand reported games_1;213;Leaders;Day;4;F;2;69;10;1;1;15;5;25;0;0;12
+hand reported games_1;213;Leaders;Day;4;L;0;57;8;1;8;13;6;4;10;0;7
+hand reported games_1;213;Leaders;Day;4;A;1;59;15;5;0;3;3;0;26;0;7
+hand reported games_1;213;Leaders;Day;4;N;1;67;10;6;16;17;6;7;0;0;5
+hand reported games_2;214;No;Day;4;V;1;45;15;3;1;18;8;0;0;0;0
+hand reported games_2;214;No;Day;4;O;0;40;10;4;3;9;7;5;2;0;0
+hand reported games_2;214;No;Day;4;N;1;46;10;1;13;13;0;7;2;0;0
+hand reported games_2;214;No;Day;4;N;2;55;10;3;1;8;0;17;16;0;0
+hand reported games_2;215;No;Night;4;V;2;54;7;5;12;3;5;21;1;0;0
+hand reported games_2;215;No;Night;4;O;0;42;10;6;6;16;4;0;0;0;0
+hand reported games_2;215;No;Night;4;N;1;46;10;1;7;13;0;0;15;0;0
+hand reported games_2;215;No;Night;4;N;1;49;0;2;-5;15;0;6;31;0;0
+hand reported games_2;216;No;Day;4;V;0;38;10;3;5;0;4;7;9;0;0
+hand reported games_2;216;No;Day;4;E;1;43;10;4;9;8;8;0;4;0;0
+hand reported games_2;216;No;Day;4;O;1;39;3;7;13;13;3;0;0;0;0
+hand reported games_2;216;No;Day;4;N;2;49;15;2;-3;19;3;6;7;0;0
+hand reported games_2;217;No;Day;3;E;0;44;10;2;4;13;0;0;15;0;0
+hand reported games_2;217;No;Day;3;O;1;44;10;6;-4;12;7;9;4;0;0
+hand reported games_2;217;No;Day;3;N;2;57;10;1;18;14;0;13;1;0;0
+hand reported games_2;218;No;Day;5;L;2;59;10;4;14;10;3;8;10;0;0
+hand reported games_2;218;No;Day;5;A;1;52;10;4;7;11;3;7;10;0;0
+hand reported games_2;218;No;Day;5;N;1;59;10;0;15;0;0;13;21;0;0
+hand reported games_2;218;No;Day;5;C;1;48;10;7;-3;28;0;6;0;0;0
+hand reported games_2;218;No;Day;5;E;0;48;10;2;-5;8;8;7;18;0;0
+hand reported games_2;219;No;Day;4;L;1;44;10;4;-2;6;0;0;26;0;0
+hand reported games_2;219;No;Day;4;O;2;54;10;5;6;12;4;7;10;0;0
+hand reported games_2;219;No;Day;4;N;0;28;10;6;4;0;0;4;4;0;0
+hand reported games_2;219;No;Day;4;N;1;41;10;1;13;12;4;0;1;0;0
+hand reported games_2;220;No;Day;5;P;2;56;10;6;13;8;3;0;16;0;0
+hand reported games_2;220;No;Day;5;N;0;31;15;1;-3;6;4;7;1;0;0
+hand reported games_2;220;No;Day;5;S;1;31;10;2;4;12;2;0;1;0;0
+hand reported games_2;220;No;Day;5;N;1;52;10;3;-4;16;0;9;18;0;0
+hand reported games_2;220;No;Day;5;N;1;53;10;10;18;6;9;0;0;0;0
+hand reported games_2;221;No;Day;4;V;1;46;10;1;-3;14;4;18;2;0;0
+hand reported games_2;221;No;Day;4;E;1;42;10;5;8;12;0;0;7;0;0
+hand reported games_2;221;No;Day;4;O;2;47;10;3;10;20;3;0;1;0;0
+hand reported games_2;221;No;Day;4;N;0;35;15;3;1;3;5;7;1;0;0
+hand reported games_2;222;No;Night;3;O;2;57;0;10;-4;22;4;0;25;0;0
+hand reported games_2;222;No;Night;3;N;0;46;10;2;13;15;0;6;0;0;0
+hand reported games_2;222;No;Night;3;N;1;51;7;4;7;0;4;13;16;0;0
+hand reported games_2;223;No;Day;4;N;2;62;15;4;14;22;0;7;0;0;0
+hand reported games_2;223;No;Day;4;O;1;40;10;3;-4;16;6;0;9;0;0
+hand reported games_2;223;No;Day;4;E;0;40;10;2;18;10;0;0;0;0;0
+hand reported games_2;223;No;Day;4;N;1;55;3;5;-4;7;0;7;37;0;0
+hand reported games_2;224;No;Day;4;N;0;34;3;2;6;8;0;6;9;0;0
+hand reported games_2;224;No;Day;4;O;1;49;10;4;-2;30;7;0;0;0;0
+hand reported games_2;224;No;Day;4;E;1;46;3;5;2;13;0;0;23;0;0
+hand reported games_2;224;No;Day;4;N;2;51;10;0;18;3;0;20;0;0;0
+hand reported games_2;225;No;Night;3;O;0;40;10;4;11;10;5;0;0;0;0
+hand reported games_2;225;No;Night;3;N;2;67;20;8;10;3;10;16;0;0;0
+hand reported games_2;225;No;Night;3;N;1;42;7;3;-5;30;0;7;0;0;0
+hand reported games_1;226;No;Day;5;F;;0;;;;;;;;;
+hand reported games_1;226;No;Day;5;L;;0;;;;;;;;;
+hand reported games_1;226;No;Day;5;A;;0;;;;;;;;;
+hand reported games_1;226;No;Day;5;N;;0;;;;;;;;;
+hand reported games_1;226;No;Day;5;C;;0;;;;;;;;;
+hand reported games_1;227;No;Night;3;;;0;;;;;;;;;
+hand reported games_1;227;No;Night;3;;;0;;;;;;;;;
+hand reported games_1;227;No;Night;3;;;0;;;;;;;;;

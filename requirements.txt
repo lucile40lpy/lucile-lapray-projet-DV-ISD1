@@ -1,0 +1,18 @@
+# Manipulation de données et visualisations
+pandas
+plotly
+
+# Serveur MCP et adaptateur LangChain
+mcp
+langchain
+langchain-core
+langchain-openai
+langchain-mcp-adapters
+langgraph
+
+# Interface utilisateur
+streamlit
+
+# Exécution du notebook
+nest-asyncio
+ipykernel

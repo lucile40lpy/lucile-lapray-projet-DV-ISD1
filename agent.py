@@ -1,0 +1,121 @@
+"""Agent ReAct (LangGraph) connecté au serveur MCP 7 Wonders via MultiServerMCPClient."""
+import os
+import sys
+
+from langchain.agents import create_agent
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_openai import ChatOpenAI
+from langgraph.checkpoint.memory import MemorySaver
+import langchain_mcp_adapters.sessions as _sessions
+from mcp.client.stdio import stdio_client as _orig_stdio_client
+
+from viz import (
+    assign_point_type_colors,
+    make_barplot,
+    make_boxplot,
+    make_dashboard,
+    make_histogram,
+)
+
+LOCAL_TOOLS = [
+    assign_point_type_colors,
+    make_boxplot,
+    make_histogram,
+    make_barplot,
+    make_dashboard,
+]
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SERVER_PATH = os.path.join(BASE_DIR, "mcp_7wonders_server.py")
+
+# Dans Jupyter (Windows), sys.stderr n'a pas de fileno : on redirige
+# les messages d'erreur du serveur MCP vers un vrai fichier log.
+_ERRLOG = open(os.path.join(BASE_DIR, "mcp_server.log"), "a", encoding="utf-8")
+
+
+def _stdio_client_with_errlog(server, errlog=None):
+    return _orig_stdio_client(server, errlog=_ERRLOG)
+
+
+_sessions.stdio_client = _stdio_client_with_errlog
+
+SYSTEM_PROMPT = """Tu es un assistant d'analyse des fiches de score du jeu de société 7 Wonders.
+
+Ordre obligatoire d'appel des tools :
+1. Si tu ne connais pas encore les colonnes ou la structure du jeu de données, appelle d'abord `describe_dataset`.
+2. Appelle ensuite le ou les tools d'analyse MCP adaptés à la question :
+   - `tie_stats` : part de parties avec ex-aequo en tête (passe `number_of_players=0` par défaut pour tous les nombres de joueurs, sauf si l'utilisateur en demande un précis).
+   - `score_by_mode` : comparaison des scores entre les modes Day et Night.
+   - `points_by_result` : points moyens par type (Wonder, Military, Guilds, etc.) selon le résultat (gagnant, intermédiaire, perdant).
+   - `variable_stats` : statistiques d'une colonne (moyenne, médiane, min, max pour les variables numériques ; compte des valeurs pour les variables textuelles).
+   - `standardize_variable` : standardisation (z-score) d'une variable numérique.
+3. Si l'utilisateur demande un graphique, une palette ou un tableau de bord, appelle ensuite le tool de visualisation adapté :
+   - `assign_point_type_colors` : affiche la palette harmonieuse des couleurs par type de points.
+   - `make_boxplot` : génère un boxplot HTML d'une variable numérique (optionnellement groupé par une catégorie).
+   - `make_histogram` : génère un histogramme HTML d'une variable numérique.
+   - `make_barplot` : génère un barplot HTML (ou les moyennes par type de points avec `x_col='point_types'`).
+   - `make_dashboard` : génère le dashboard complet à 4 graphiques dans `assets/dashboard.html`.
+
+Règles absolues :
+- Réponds toujours en français, de façon claire et concise.
+- N'invente JAMAIS un chiffre : appuie-toi uniquement sur les valeurs retournées par les tools.
+- Si la question sort du périmètre du jeu de données 7 Wonders, indique clairement que tu ne peux pas y répondre.
+- Pour une question de suivi, réutilise d'abord le contexte de la conversation avant de rappeler un tool si nécessaire.
+- N'écris jamais de code Python, HTML ou SVG dans ta réponse."""
+
+llm = ChatOpenAI(
+    model="llama3.2",
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",  # clé fictive exigée par le client, pas une vraie clé
+    temperature=0,
+)
+
+memory = MemorySaver()
+_agent = None
+
+
+async def _get_agent():
+    """Crée l'agent une seule fois (serveur lancé avec sys.executable)."""
+    global _agent
+    if _agent is None:
+        client = MultiServerMCPClient({
+            "sevenwonders": {
+                "command": sys.executable,
+                "args": [SERVER_PATH],
+                "transport": "stdio",
+            }
+        })
+        mcp_tools = await client.get_tools()
+        tools = mcp_tools + LOCAL_TOOLS
+        _agent = create_agent(llm, tools, checkpointer=memory, system_prompt=SYSTEM_PROMPT)
+
+    return _agent
+
+
+async def run_agent(question: str, thread_id: str = "default") -> tuple[str, list[str]]:
+    """Pose une question à l'agent. Retourne (réponse, étapes).
+
+    Un même thread_id = même conversation (mémoire MemorySaver).
+    """
+    agent = await _get_agent()
+    config = {"configurable": {"thread_id": thread_id}}
+    etapes: list[str] = []
+    reponse = ""
+    dernier_resultat_tool = ""
+
+    async for chunk in agent.astream({"messages": [("human", question)]}, config):
+        if "model" in chunk:
+            msg = chunk["model"]["messages"][0]
+            if getattr(msg, "tool_calls", None):
+                for tc in msg.tool_calls:
+                    etapes.append(f"Appel tool : {tc['name']}({tc['args']})")
+            elif msg.content:
+                reponse = msg.content
+        elif "tools" in chunk:
+            dernier_resultat_tool = str(chunk["tools"]["messages"][0].content)
+            etapes.append(f"Résultat : {dernier_resultat_tool[:120]}")
+
+    # llama3.2 renvoie parfois une réponse vide après un tool : on retombe sur la sortie du tool
+    if not reponse.strip():
+        reponse = dernier_resultat_tool or "Aucune réponse de l'agent."
+    return reponse, etapes
