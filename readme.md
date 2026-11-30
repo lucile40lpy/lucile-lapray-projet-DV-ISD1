@@ -1,10 +1,12 @@
-# Assistant d'analyse — Fiches de score 7 Wonders
+# Assistant d'analyse — résulats de parties de 7 Wonders
+
+## 1. Résumé
 
 Assistant conversationnel permettant d'analyser en langage naturel les fiches de score du jeu de société *7 Wonders* et de générer des visualisations Plotly interactives via une interface Streamlit.
 
 ---
 
-## 1. Jeu de données
+## 2. Jeu de données
 
 * **Source :** [7Wonders Board Game Scorecards (Kaggle)](https://www.kaggle.com/datasets/lucilelpy/7wonders-board-game-scorecards) — téléchargé le 24 novembre 2026
 * **Licence :** Unknown (non renseignée sur Kaggle)
@@ -19,7 +21,7 @@ Assistant conversationnel permettant d'analyser en langage naturel les fiches de
 
 ---
 
-## 2. Questions auxquelles le projet répond
+## 3. Questions auxquelles le projet répond
 
 1. **Nombre de joueurs, scores et égalités :** Selon le nombre de joueurs par partie, les scores varient-ils ? Y a-t-il plus ou moins de parties où le gagnant est ex-aequo en points avec un autre joueur ?
 2. **Mode de jeu :** La distribution des scores d'une partie est-elle différente selon le mode (`Day` / `Night`) ?
@@ -27,7 +29,7 @@ Assistant conversationnel permettant d'analyser en langage naturel les fiches de
 
 ---
 
-## 3. Architecture
+## 4. Architecture
 
 ![Architecture du projet](assets/architecture.png)
 
@@ -39,8 +41,31 @@ Assistant conversationnel permettant d'analyser en langage naturel les fiches de
 
 ---
 
-## 4. Installation
+## 5-6. Installation & lancement
 
 ```bash
 pip install -r requirements.txt
 ollama pull llama3.2
+```
+
+---
+
+## 7. Exemple de question testée
+
+Question : Quelle part des parties se termine par une égalité en tête, selon le nombre de joueurs ?
+Étapes   : ["Appel tool : tie_stats({'number_of_players': 3})", "Résultat : [{'type': 'text', 'text': 'Parties avec ex-aequo en tête :\\n  3 joueurs : 4 parties ex-aequo sur 93 (4.3 %)\\n  4 joueurs"]
+Réponse  : Voici les résultats de parties avec ex-aequo en tête selon le nombre de joueurs :
+
+- 3 joueurs : 4 parties ex-aequo sur 93 (4.3 %)
+- 4 joueurs : 9 parties ex-aequo sur 88 (10.2 %)
+- 5 joueurs : 1 parties ex-aequo sur 22 (4.5 %)
+- 6 joueurs : 3 parties ex-aequo sur 12 (25.0 %)
+- 7 joueurs : 0 parties ex-aequo sur 9 (0.0 %)
+
+Il y a un total de 17 parties ex-aequo sur 224 (7.6 %).
+
+---
+
+## 8. Limites connues
+
+Nombre fini de tools, délai, cadre très restreint.
