@@ -4,6 +4,7 @@ Lancement : python -m streamlit run app.py
 """
 import asyncio
 import os
+import threading
 import urllib.error
 import urllib.request
 import uuid
@@ -17,7 +18,6 @@ import re
 from agent import run_agent
 from mcp_7wonders_server import CATEGORIES, load_clean
 from viz import ASSETS_DIR, make_dashboard
-import threading
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SERVER_PATH = os.path.join(BASE_DIR, "mcp_7wonders_server.py")
@@ -42,6 +42,23 @@ st.set_page_config(
 )
 
 
+@st.cache_resource
+def get_async_loop():
+    """Une seule boucle asyncio, dans un thread dédié, pour toute la durée de l'app.
+
+    Indispensable pour enchaîner les questions : le client du modèle garde des connexions
+    liées à la boucle qui les a créées. Avec asyncio.run (nouvelle boucle à chaque
+    question), la 2e question échoue avec « Event loop is closed »."""
+    loop = asyncio.new_event_loop()
+    threading.Thread(target=loop.run_forever, daemon=True).start()
+    return loop
+
+
+def run_async(coro, timeout: int = 300):
+    """Exécute la coroutine sur la boucle persistante et attend le résultat."""
+    return asyncio.run_coroutine_threadsafe(coro, get_async_loop()).result(timeout)
+
+
 def extract_html_paths(etapes: list[str], reponse: str) -> list[str]:
     """Récupère les chemins assets/*.html générés par les tools pendant le tour."""
     texte = "\n".join(etapes) + "\n" + reponse
@@ -49,7 +66,7 @@ def extract_html_paths(etapes: list[str], reponse: str) -> list[str]:
     # Déduplique en conservant l'ordre et vérifie l'existence sur disque
     vus = []
     for rel_path in chemins:
-        abs_path = os.path.join(BASE_DIR, rel_path)
+        abs_path = os.path.join(ASSETS_DIR, os.path.basename(rel_path))
         if os.path.exists(abs_path) and abs_path not in vus:
             vus.append(abs_path)
     return vus
@@ -80,18 +97,6 @@ def check_mcp_server() -> tuple[bool, str]:
 def get_data():
     """Charge les données nettoyées avec mise en cache Streamlit."""
     return load_clean()
-
-
-def run_async(coro):
-    """Exécute une coroutine dans Streamlit en toute sécurité."""
-    try:
-        return asyncio.run(coro)
-    except RuntimeError:
-        loop = asyncio.new_event_loop()
-        try:
-            return loop.run_until_complete(coro)
-        finally:
-            loop.close()
 
 
 def build_figures(df):
@@ -461,18 +466,3 @@ with tab_dash:
                     components.html(f.read(), height=820, scrolling=True)
     except Exception as exc:
         st.error(f"Erreur dans le dashboard interactif : {exc}")
-
-
-@st.cache_resource
-def get_async_loop():
-    """Démarre une unique boucle asyncio dans un thread dédié pour toute la durée de l'app."""
-    loop = asyncio.new_event_loop()
-    thread = threading.Thread(target=loop.run_forever, daemon=True)
-    thread.start()
-    return loop
-
-
-def run_async(coro):
-    """Exécute la coroutine une seule fois sur la boucle persistante."""
-    loop = get_async_loop()
-    return asyncio.run_coroutine_threadsafe(coro, loop).result()
