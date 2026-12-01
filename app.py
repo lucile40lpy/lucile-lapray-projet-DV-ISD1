@@ -366,88 +366,85 @@ with tab_dash:
             # --- Ligne 1 : Score × Nombre de joueurs × Winner_looser | Ex-aequo × Nombre de joueurs ---
             c1, c2 = st.columns(2)
 
-            with c1:
-                fig_d1 = px.box(
-                    df_f.sort_values("Number of players"),
-                    x="Number of players",
+        # --- Graphique 1 : Score × Nombre de joueurs × Winner_looser ---
+            fig_d1 = px.box(
+                df_f.sort_values("Number of players"),
+                x="Number of players",
+                y="Score",
+                color="Winner_looser",
+                category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
+                color_discrete_map=result_colors,
+                title="Scores par nombre de joueurs et résultat",
+                template="plotly_white",
+            )
+            fig_d1.update_xaxes(type="category")
+            st.plotly_chart(fig_d1, use_container_width=True)
+
+            # --- Graphique 2 : Ex-aequo × Nombre de joueurs ---
+            tie_by_players = (
+                games_f.groupby(["Number of players", "Ex_aequo"])
+                .size()
+                .reset_index(name="Parties")
+            )
+            fig_d2 = px.bar(
+                tie_by_players.sort_values("Number of players"),
+                x="Number of players",
+                y="Parties",
+                color="Ex_aequo",
+                barmode="stack",
+                text="Parties",
+                color_discrete_map={"Gagnant unique": "#4A90D9", "Ex-aequo": "#E87EA1"},
+                title="Répartition gagnant unique vs ex-aequo selon le nombre de joueurs",
+                template="plotly_white",
+            )
+            fig_d2.update_xaxes(type="category")
+            st.plotly_chart(fig_d2, use_container_width=True)
+
+            # --- Graphique 3 : Catégories de points × Winner_looser ---
+            if selected_categories:
+                moy_f = df_f.groupby("Winner_looser")[selected_categories].mean().round(1)
+                fig_d3 = go.Figure()
+                for res in ["perdant", "intermédiaire", "gagnant"]:
+                    if res in moy_f.index:
+                        fig_d3.add_trace(
+                            go.Bar(
+                                x=selected_categories,
+                                y=moy_f.loc[res],
+                                name=res.capitalize(),
+                                marker_color=result_colors[res],
+                            )
+                        )
+                fig_d3.update_layout(
+                    title="Points moyens par catégorie selon le résultat",
+                    xaxis_title="Catégorie de points",
+                    yaxis_title="Points moyens",
+                    barmode="group",
+                    template="plotly_white",
+                )
+                st.plotly_chart(fig_d3, use_container_width=True)
+            else:
+                st.info("Sélectionnez au moins une catégorie de points pour afficher ce graphique.")
+
+            # --- Graphique 4 : Corrélation Score × Catégorie × Ex-aequo ---
+            if selected_categories:
+                cat_x = st.selectbox(
+                    "Catégorie de points à croiser avec le Score total",
+                    options=selected_categories,
+                    index=0,
+                )
+                fig_d4 = px.scatter(
+                    df_f,
+                    x=cat_x,
                     y="Score",
                     color="Winner_looser",
+                    symbol="Ex_aequo",
+                    hover_data=["Number of players", "Mode"],
                     category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
                     color_discrete_map=result_colors,
-                    title="Scores par nombre de joueurs et résultat",
+                    title=f"Score total en fonction des points {cat_x} (résultat & ex-aequo)",
                     template="plotly_white",
                 )
-                fig_d1.update_xaxes(type="category")
-                st.plotly_chart(fig_d1, use_container_width=True)
-
-            with c2:
-                tie_by_players = (
-                    games_f.groupby(["Number of players", "Ex_aequo"])
-                    .size()
-                    .reset_index(name="Parties")
-                )
-                fig_d2 = px.bar(
-                    tie_by_players.sort_values("Number of players"),
-                    x="Number of players",
-                    y="Parties",
-                    color="Ex_aequo",
-                    barmode="stack",
-                    text="Parties",
-                    color_discrete_map={"Gagnant unique": "#4A90D9", "Ex-aequo": "#E87EA1"},
-                    title="Répartition gagnant unique vs ex-aequo selon le nombre de joueurs",
-                    template="plotly_white",
-                )
-                fig_d2.update_xaxes(type="category")
-                st.plotly_chart(fig_d2, use_container_width=True)
-
-            # --- Ligne 2 : Catégories de points × Winner_looser | Corrélation Score × Catégorie × Ex-aequo ---
-            c3, c4 = st.columns(2)
-
-            with c3:
-                if selected_categories:
-                    moy_f = df_f.groupby("Winner_looser")[selected_categories].mean().round(1)
-                    fig_d3 = go.Figure()
-                    for res in ["perdant", "intermédiaire", "gagnant"]:
-                        if res in moy_f.index:
-                            fig_d3.add_trace(
-                                go.Bar(
-                                    x=selected_categories,
-                                    y=moy_f.loc[res],
-                                    name=res.capitalize(),
-                                    marker_color=result_colors[res],
-                                )
-                            )
-                    fig_d3.update_layout(
-                        title="Points moyens par catégorie selon le résultat",
-                        xaxis_title="Catégorie de points",
-                        yaxis_title="Points moyens",
-                        barmode="group",
-                        template="plotly_white",
-                    )
-                    st.plotly_chart(fig_d3, use_container_width=True)
-                else:
-                    st.info("Sélectionnez au moins une catégorie de points pour afficher ce graphique.")
-
-            with c4:
-                if selected_categories:
-                    cat_x = st.selectbox(
-                        "Catégorie de points à croiser avec le Score total",
-                        options=selected_categories,
-                        index=0,
-                    )
-                    fig_d4 = px.scatter(
-                        df_f,
-                        x=cat_x,
-                        y="Score",
-                        color="Winner_looser",
-                        symbol="Ex_aequo",
-                        hover_data=["Number of players", "Mode"],
-                        category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
-                        color_discrete_map=result_colors,
-                        title=f"Score total en fonction des points {cat_x} (résultat & ex-aequo)",
-                        template="plotly_white",
-                    )
-                    st.plotly_chart(fig_d4, use_container_width=True)
+                st.plotly_chart(fig_d4, use_container_width=True)
 
         # --- Export statique HTML (conformité README : make_dashboard) ---
         with st.expander("Exporter / afficher le dashboard HTML statique (make_dashboard)"):
@@ -467,7 +464,7 @@ with tab_dash:
 
 @st.cache_resource
 def get_event_loop():
-    """Conserve une seule boucle asyncio ouverte pour réutiliser l'agent et le serveur MCP."""
+    """Garde une seule boucle asyncio ouverte pour toute la durée de l'app."""
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     return loop
