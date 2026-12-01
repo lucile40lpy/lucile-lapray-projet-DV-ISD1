@@ -271,20 +271,199 @@ with tab_viz:
 
 
 with tab_dash:
-    dashboard_path = os.path.join(ASSETS_DIR, "dashboard.html")
-    if st.button("Générer / actualiser le dashboard complet (make_dashboard)"):
-        with st.spinner("Génération du dashboard HTML..."):
-            res = make_dashboard.invoke(
-                {"title": "7 Wonders : égalités, modes de jeu et types de points"}
-            )
-            st.success(res)
+    try:
+        df_base = get_data().copy()
 
-    if os.path.exists(dashboard_path):
-        with open(dashboard_path, "r", encoding="utf-8") as f:
-            html_content = f.read()
-        components.html(html_content, height=850, scrolling=True)
-    else:
-        st.info("Aucun fichier `assets/dashboard.html` trouvé. Cliquez sur le bouton ci-dessus pour le générer.")
+        # Calcul du statut ex-aequo au niveau de chaque partie (id_Game)
+        best_per_game = df_base.groupby("id_Game")["Score"].transform("max")
+        nb_winners_per_game = (
+            df_base[df_base["Score"] == best_per_game]
+            .groupby("id_Game")
+            .size()
+            .rename("nb_gagnants")
+        )
+        df_base = df_base.merge(nb_winners_per_game, on="id_Game", how="left")
+        df_base["Ex_aequo"] = df_base["nb_gagnants"].apply(
+            lambda n: "Ex-aequo" if n > 1 else "Gagnant unique"
+        )
+
+        # --- Contrôles interactifs ---
+        st.subheader("Filtres interactifs")
+        f1, f2, f3 = st.columns(3)
+
+        with f1:
+            score_min, score_max = int(df_base["Score"].min()), int(df_base["Score"].max())
+            score_range = st.slider(
+                "Plage de score",
+                min_value=score_min,
+                max_value=score_max,
+                value=(score_min, score_max),
+            )
+            tie_filter = st.radio(
+                "Parties avec ex-aequo en tête",
+                options=["Toutes", "Ex-aequo", "Gagnant unique"],
+                horizontal=True,
+            )
+
+        with f2:
+            resultats_dispo = ["perdant", "intermédiaire", "gagnant"]
+            selected_results = st.multiselect(
+                "Catégories Winner_looser",
+                options=resultats_dispo,
+                default=resultats_dispo,
+            )
+            modes_dispo = sorted(df_base["Mode"].unique().tolist())
+            selected_modes = st.multiselect(
+                "Mode de jeu",
+                options=modes_dispo,
+                default=modes_dispo,
+            )
+
+        with f3:
+            players_dispo = sorted(df_base["Number of players"].unique().tolist())
+            selected_players = st.multiselect(
+                "Nombre de joueurs",
+                options=players_dispo,
+                default=players_dispo,
+            )
+            selected_categories = st.multiselect(
+                "Catégories de points",
+                options=CATEGORIES,
+                default=["Civilian", "Guilds", "Scientific", "Military", "Commercial", "Treasury", "Wonder"],
+            )
+
+        # --- Filtrage du DataFrame ---
+        mask = (
+            df_base["Score"].between(score_range[0], score_range[1])
+            & df_base["Winner_looser"].isin(selected_results)
+            & df_base["Number of players"].isin(selected_players)
+            & df_base["Mode"].isin(selected_modes)
+        )
+        if tie_filter != "Toutes":
+            mask &= df_base["Ex_aequo"] == tie_filter
+
+        df_f = df_base[mask]
+
+        if df_f.empty:
+            st.warning("Aucune donnée ne correspond à cette combinaison de filtres.")
+        else:
+            # --- KPIs dynamiques ---
+            games_f = df_f.drop_duplicates("id_Game")
+            pct_ties = (games_f["Ex_aequo"] == "Ex-aequo").mean() * 100
+
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Fiches sélectionnées", len(df_f))
+            k2.metric("Parties concernées", len(games_f))
+            k3.metric("Score moyen", f"{df_f['Score'].mean():.1f}")
+            k4.metric("Part d'ex-aequo", f"{pct_ties:.1f} %")
+
+            result_colors = {
+                "perdant": "#D9534F",
+                "intermédiaire": "#F28C38",
+                "gagnant": "#4CAF7D",
+            }
+
+            # --- Ligne 1 : Score × Nombre de joueurs × Winner_looser | Ex-aequo × Nombre de joueurs ---
+            c1, c2 = st.columns(2)
+
+            with c1:
+                fig_d1 = px.box(
+                    df_f.sort_values("Number of players"),
+                    x="Number of players",
+                    y="Score",
+                    color="Winner_looser",
+                    category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
+                    color_discrete_map=result_colors,
+                    title="Scores par nombre de joueurs et résultat",
+                    template="plotly_white",
+                )
+                fig_d1.update_xaxes(type="category")
+                st.plotly_chart(fig_d1, use_container_width=True)
+
+            with c2:
+                tie_by_players = (
+                    games_f.groupby(["Number of players", "Ex_aequo"])
+                    .size()
+                    .reset_index(name="Parties")
+                )
+                fig_d2 = px.bar(
+                    tie_by_players.sort_values("Number of players"),
+                    x="Number of players",
+                    y="Parties",
+                    color="Ex_aequo",
+                    barmode="stack",
+                    text="Parties",
+                    color_discrete_map={"Gagnant unique": "#4A90D9", "Ex-aequo": "#E87EA1"},
+                    title="Répartition gagnant unique vs ex-aequo selon le nombre de joueurs",
+                    template="plotly_white",
+                )
+                fig_d2.update_xaxes(type="category")
+                st.plotly_chart(fig_d2, use_container_width=True)
+
+            # --- Ligne 2 : Catégories de points × Winner_looser | Corrélation Score × Catégorie × Ex-aequo ---
+            c3, c4 = st.columns(2)
+
+            with c3:
+                if selected_categories:
+                    moy_f = df_f.groupby("Winner_looser")[selected_categories].mean().round(1)
+                    fig_d3 = go.Figure()
+                    for res in ["perdant", "intermédiaire", "gagnant"]:
+                        if res in moy_f.index:
+                            fig_d3.add_trace(
+                                go.Bar(
+                                    x=selected_categories,
+                                    y=moy_f.loc[res],
+                                    name=res.capitalize(),
+                                    marker_color=result_colors[res],
+                                )
+                            )
+                    fig_d3.update_layout(
+                        title="Points moyens par catégorie selon le résultat",
+                        xaxis_title="Catégorie de points",
+                        yaxis_title="Points moyens",
+                        barmode="group",
+                        template="plotly_white",
+                    )
+                    st.plotly_chart(fig_d3, use_container_width=True)
+                else:
+                    st.info("Sélectionnez au moins une catégorie de points pour afficher ce graphique.")
+
+            with c4:
+                if selected_categories:
+                    cat_x = st.selectbox(
+                        "Catégorie de points à croiser avec le Score total",
+                        options=selected_categories,
+                        index=0,
+                    )
+                    fig_d4 = px.scatter(
+                        df_f,
+                        x=cat_x,
+                        y="Score",
+                        color="Winner_looser",
+                        symbol="Ex_aequo",
+                        hover_data=["Number of players", "Mode"],
+                        category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
+                        color_discrete_map=result_colors,
+                        title=f"Score total en fonction des points {cat_x} (résultat & ex-aequo)",
+                        template="plotly_white",
+                    )
+                    st.plotly_chart(fig_d4, use_container_width=True)
+
+        # --- Export statique HTML (conformité README : make_dashboard) ---
+        with st.expander("Exporter / afficher le dashboard HTML statique (make_dashboard)"):
+            dashboard_path = os.path.join(ASSETS_DIR, "dashboard.html")
+            if st.button("Générer / actualiser assets/dashboard.html"):
+                with st.spinner("Génération du dashboard HTML..."):
+                    res = make_dashboard.invoke(
+                        {"title": "7 Wonders : égalités, modes de jeu et types de points"}
+                    )
+                    st.success(res)
+            if os.path.exists(dashboard_path):
+                with open(dashboard_path, "r", encoding="utf-8") as f:
+                    components.html(f.read(), height=820, scrolling=True)
+    except Exception as exc:
+        st.error(f"Erreur dans le dashboard interactif : {exc}")
+
 
 @st.cache_resource
 def get_event_loop():
