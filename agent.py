@@ -44,15 +44,14 @@ SYSTEM_PROMPT = """Tu es un assistant d'analyse des fiches de score du jeu de so
 Ordre obligatoire d'appel des tools :
 1. Si tu ne connais pas encore les colonnes ou la structure du jeu de données, appelle d'abord `describe_dataset`. Si l'utilisateur te parle de "catégories de points" il s'agit des variables "Wonder", "Treasury", "Military", "Civilian", "Commercial", Guilds", "Scientific", "Cities", "Leaders".
 2. Appelle ensuite le ou les tools d'analyse MCP adaptés à la question :
-   - `tie_stats` : part de parties avec ex-aequo en tête (passe `number_of_players=0` par défaut pour tous les nombres de joueurs, sauf si l'utilisateur en demande un précis).
-   - `score_by_mode` : comparaison des scores entre les modes Day et Night.
-   - `points_by_result` : points moyens par type (Wonder, Military, Guilds, etc.) selon le résultat (gagnant, intermédiaire, perdant).
-   - `variable_stats` : statistiques d'une colonne (moyenne, médiane, min, max pour les variables numériques ; compte des valeurs pour les variables textuelles).
-   - `standardize_variable` : standardisation (z-score) d'une variable numérique.
+   - `group_stats` : statistiques d'une colonne (`target_col`), globalement ou groupées par `group_by`, avec filtre optionnel (`filter_col`, `filter_val`). Renvoie moyenne, médiane, écart-type, min, max pour une variable numérique, ou le compte des valeurs pour une variable textuelle.
+   - `compare_categories_by_group` : compare les types de points (Wonder, Military, Guilds, etc.) selon `group_by` (par défaut `Winner_looser`), avec choix de `stat` (`mean`, `median`, `min`, `max`) et filtre optionnel.
+   - `game_extremes_stats` : analyses par partie (`id_Game`) sur `metric_col` (défaut `Score`) groupées par `group_by` (défaut `Number of players`) : `analysis='ties'` (part d'ex-aequo en tête), `analysis='margin'` (écart 1er–2e) ou `analysis='winner_score'` (meilleur score par partie).
+   - `standardize_variable` : standardisation (z-score) d'une variable numérique, valeurs extrêmes au-delà de `z_threshold` et z-score moyen optionnel par `group_by`.
 3. Si l'utilisateur demande un graphique, une palette ou un tableau de bord, appelle ensuite le tool de visualisation adapté :
    - `assign_point_type_colors` : affiche la palette harmonieuse des couleurs par type de points.
    - `make_boxplot` : génère un boxplot HTML d'une variable numérique (optionnellement groupé par une catégorie).
-   - `make_histogram` : génère un histogramme HTML d'une variable numérique.
+   - `make_histogram` : génère un histogramme HTML (passe `normalized=True` pour une densité normalisée avec transparence afin de comparer des distributions).
    - `make_barplot` : génère un barplot HTML (ou les moyennes par type de points avec `x_col='point_types'`).
    - `make_dashboard` : génère le dashboard complet à 4 graphiques dans `assets/dashboard.html`.
 
@@ -61,8 +60,7 @@ Règles absolues :
 - N'invente JAMAIS un chiffre : appuie-toi uniquement sur les valeurs retournées par les tools.
 - Si la question sort du périmètre du jeu de données 7 Wonders, indique clairement que tu ne peux pas y répondre.
 - Pour une question de suivi, réutilise d'abord le contexte de la conversation avant de rappeler un tool si nécessaire.
-- N'écris jamais de code Python, HTML ou SVG dans ta réponse.
-- Quand un tool de visualisation (`make_barplot`, `make_boxplot`, `make_histogram`, `make_dashboard`) a été exécuté, l'interface affiche déjà le graphique automatiquement : réponds uniquement en 1 ou 2 phrases pour résumer le graphique généré, sans JAMAIS écrire de code HTML, CSS, SVG, JavaScript ou Python."""
+- Quand un tool de visualisation a été exécuté, l'interface affiche déjà le graphique automatiquement : résume-le en 1 ou 2 phrases sans JAMAIS écrire de code Python, HTML, CSS, SVG ou JavaScript."""
 
 llm = ChatOpenAI(
     model="llama3.2",

@@ -94,50 +94,35 @@ def run_async(coro):
 
 
 def build_figures(df):
-    """Construit 3 graphiques Plotly pour répondre aux questions métier."""
-    # Graphique 1 : Part d'ex-aequo en tête selon le nombre de joueurs
-    best = df.groupby("id_Game")["Score"].transform("max")
-    nb_gagnants = df[df["Score"] == best].groupby("id_Game").size().rename("nb_gagnants")
-    games = (
-        df.drop_duplicates("id_Game")
-        .set_index("id_Game")[["Number of players"]]
-        .join(nb_gagnants)
-    )
-    games["ex_aequo"] = games["nb_gagnants"] > 1
-    part = games.groupby("Number of players")["ex_aequo"].agg(["mean", "size"]).reset_index()
-    part["pct"] = (part["mean"] * 100).round(1)
-    part["label"] = part.apply(
-        lambda r: f"{int(r['Number of players'])} joueurs (n={int(r['size'])})", axis=1
-    )
-
-    fig_ties = px.bar(
-        part,
-        x="label",
-        y="pct",
-        text=part["pct"].astype(str) + " %",
-        title="Part de parties avec ex-aequo en tête selon le nombre de joueurs",
-        labels={"label": "Nombre de joueurs", "pct": "Parties ex-aequo (%)"},
-        template="plotly_white",
-        color_discrete_sequence=["#4A90D9"],
-    )
-    fig_ties.update_traces(textposition="outside")
-
-    # Graphique 2 : Distribution des scores selon le mode (Day / Night)
-    fig_mode = px.box(
+    """Construit les graphiques Plotly pour l'onglet Visualisations."""
+    # Graphique 1 : Histogramme normalisé des scores selon le résultat (perdant / intermédiaire / gagnant)
+    fig_hist = px.histogram(
         df,
-        x="Mode",
-        y="Score",
-        color="Mode",
-        points="outliers",
-        title="Distribution des scores selon le mode (Day / Night)",
+        x="Score",
+        color="Winner_looser",
+        nbins=30,
+        barmode="overlay",
+        opacity=0.6,
+        histnorm="probability density",
+        category_orders={"Winner_looser": ["perdant", "intermédiaire", "gagnant"]},
+        color_discrete_map={
+            "perdant": "#D9534F",
+            "intermédiaire": "#F28C38",
+            "gagnant": "#4CAF7D",
+        },
+        title="Distribution des scores selon le résultat",
         template="plotly_white",
-        color_discrete_map={"Day": "#F28C38", "Night": "#8E6BBF"},
     )
+    fig_hist.update_yaxes(title="Densité")
 
-    # Graphique 3 : Points moyens par type (gagnants vs perdants)
+    # Graphique 2 : Barplot des points moyens par catégorie (perdant / intermédiaire / gagnant)
     moy = df.groupby("Winner_looser")[CATEGORIES].mean().round(1)
     fig_points = go.Figure()
-    for resultat, couleur in [("gagnant", "#4CAF7D"), ("perdant", "#D9534F")]:
+    for resultat, couleur in [
+        ("perdant", "#D9534F"),
+        ("intermédiaire", "#F28C38"),
+        ("gagnant", "#4CAF7D"),
+    ]:
         if resultat in moy.index:
             fig_points.add_trace(
                 go.Bar(
@@ -148,14 +133,14 @@ def build_figures(df):
                 )
             )
     fig_points.update_layout(
-        title="Points moyens par type : gagnants vs perdants",
-        xaxis_title="Type de points",
+        title="Points moyens par catégorie : perdants, intermédiaires et gagnants",
+        xaxis_title="Catégorie de points",
         yaxis_title="Points moyens",
         barmode="group",
         template="plotly_white",
     )
 
-    return fig_ties, fig_mode, fig_points
+    return fig_hist, fig_points
 
 
 # --- Initialisation de la session ---
@@ -277,17 +262,13 @@ with tab_chat:
 with tab_viz:
     try:
         df = get_data()
-        fig_ties, fig_mode, fig_points = build_figures(df)
+        fig_hist, fig_points = build_figures(df)
 
-        col1, col2 = st.columns(2)
-        with col1:
-            st.plotly_chart(fig_ties, use_container_width=True)
-        with col2:
-            st.plotly_chart(fig_mode, use_container_width=True)
-
+        st.plotly_chart(fig_hist, use_container_width=True)
         st.plotly_chart(fig_points, use_container_width=True)
     except Exception as exc:
         st.error(f"Erreur lors du chargement des données ou de la génération des graphiques : {exc}")
+
 
 with tab_dash:
     dashboard_path = os.path.join(ASSETS_DIR, "dashboard.html")

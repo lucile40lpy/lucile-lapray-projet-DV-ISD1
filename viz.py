@@ -156,13 +156,23 @@ def make_boxplot(y_col: str, x_col: str = "", title: str = "") -> str:
 
 
 @tool
-def make_histogram(col: str, color_col: str = "", nbins: int = 30, title: str = "") -> str:
+def make_histogram(
+    col: str,
+    color_col: str = "",
+    nbins: int = 30,
+    normalized: bool = False,
+    opacity: float = 0.6,
+    title: str = "",
+) -> str:
     """Construit un histogramme Plotly pour une variable numérique et l'enregistre
     en HTML dans assets/.
     Args:
         col: Colonne numérique à représenter (ex: 'Score', 'Civilian').
-        color_col: Colonne catégorielle pour superposer les distributions (optionnel, ex: 'Mode').
+        color_col: Colonne catégorielle pour superposer les distributions avec transparence (optionnel, ex: 'Mode').
         nbins: Nombre de classes (défaut : 30).
+        normalized: Si True, trace la densité de probabilité normalisée (histnorm='probability density')
+                    pour comparer des groupes de tailles différentes.
+        opacity: Transparence des barres entre 0 et 1 (défaut : 0.6).
         title: Titre du graphique (optionnel).
     """
     try:
@@ -172,22 +182,44 @@ def make_histogram(col: str, color_col: str = "", nbins: int = 30, title: str = 
         if color_col and color_col not in df.columns:
             return f"Colonne '{color_col}' introuvable."
 
-        titre = title or (f"Histogramme de {col} selon {color_col}" if color_col else f"Histogramme de {col}")
+        histnorm = "probability density" if normalized else None
+        suffixe = " (densité normalisée)" if normalized else ""
+        titre = title or (
+            f"Distribution de {col} selon {color_col}{suffixe}"
+            if color_col
+            else f"Distribution de {col}{suffixe}"
+        )
         color_hex = POINT_TYPE_PALETTE.get(col)
 
         if color_col:
             fig = px.histogram(
-                df, x=col, color=color_col, nbins=nbins,
-                barmode="overlay", opacity=0.65, title=titre, template="plotly_white",
+                df,
+                x=col,
+                color=color_col,
+                nbins=nbins,
+                barmode="overlay",
+                opacity=opacity,
+                histnorm=histnorm,
+                title=titre,
+                template="plotly_white",
             )
         else:
             fig = px.histogram(
-                df, x=col, nbins=nbins, title=titre, template="plotly_white",
+                df,
+                x=col,
+                nbins=nbins,
+                opacity=opacity,
+                histnorm=histnorm,
+                title=titre,
+                template="plotly_white",
                 color_discrete_sequence=[color_hex] if color_hex else None,
             )
 
+        fig.update_yaxes(title="Densité" if normalized else "Effectif")
+
         os.makedirs(ASSETS_DIR, exist_ok=True)
-        filename = f"histogram_{col.lower().replace(' ', '_')}.html"
+        norm_tag = "_norm" if normalized else ""
+        filename = f"histogram_{col.lower().replace(' ', '_')}{norm_tag}.html"
         fig.write_html(os.path.join(ASSETS_DIR, filename), include_plotlyjs="cdn")
         return f"Histogramme sauvegardé : assets/{filename} ({titre})."
     except Exception as e:
