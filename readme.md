@@ -46,6 +46,7 @@ Assistant conversationnel permettant d'analyser en langage naturel les fiches de
 ```bash
 pip install -r requirements.txt
 ollama pull llama3.2
+python -m streamlit run app.py
 ```
 
 ---
