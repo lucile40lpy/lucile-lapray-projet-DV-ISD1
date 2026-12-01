@@ -17,6 +17,7 @@ import re
 from agent import run_agent
 from mcp_7wonders_server import CATEGORIES, load_clean
 from viz import ASSETS_DIR, make_dashboard
+import threading
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SERVER_PATH = os.path.join(BASE_DIR, "mcp_7wonders_server.py")
@@ -463,14 +464,15 @@ with tab_dash:
 
 
 @st.cache_resource
-def get_event_loop():
-    """Garde une seule boucle asyncio ouverte pour toute la durée de l'app."""
+def get_async_loop():
+    """Démarre une unique boucle asyncio dans un thread dédié pour toute la durée de l'app."""
     loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
+    thread = threading.Thread(target=loop.run_forever, daemon=True)
+    thread.start()
     return loop
 
 
 def run_async(coro):
-    """Exécute une coroutine sur la boucle persistante."""
-    loop = get_event_loop()
-    return loop.run_until_complete(coro)
+    """Exécute la coroutine une seule fois sur la boucle persistante."""
+    loop = get_async_loop()
+    return asyncio.run_coroutine_threadsafe(coro, loop).result()
