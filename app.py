@@ -12,6 +12,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
+import re
 
 from agent import run_agent
 from mcp_7wonders_server import CATEGORIES, load_clean
@@ -38,6 +39,19 @@ st.set_page_config(
     page_icon="🏛️",
     layout="wide",
 )
+
+
+def extract_html_paths(etapes: list[str], reponse: str) -> list[str]:
+    """Récupère les chemins assets/*.html générés par les tools pendant le tour."""
+    texte = "\n".join(etapes) + "\n" + reponse
+    chemins = re.findall(r"assets/[a-zA-Z0-9_.-]+\.html", texte)
+    # Déduplique en conservant l'ordre et vérifie l'existence sur disque
+    vus = []
+    for rel_path in chemins:
+        abs_path = os.path.join(BASE_DIR, rel_path)
+        if os.path.exists(abs_path) and abs_path not in vus:
+            vus.append(abs_path)
+    return vus
 
 
 def check_ollama() -> tuple[bool, str]:
@@ -185,7 +199,7 @@ with st.sidebar:
         st.markdown(f"- *{ex}*")
 
 # --- En-tête ---
-st.title("🏛️ Assistant d'analyse — 7 Wonders")
+st.title("Assistant d'analyse — 7 Wonders")
 st.caption("Posez vos questions en langage naturel sur les fiches de score 7 Wonders et explorez les visualisations.")
 
 if not ollama_ok:
@@ -203,10 +217,14 @@ if not mcp_ok:
 tab_chat, tab_viz, tab_dash = st.tabs(["💬 Assistant (Chat)", "📊 Visualisations", "🗂️ Dashboard HTML"])
 
 with tab_chat:
-    # Affichage de l'historique
+    # Affichage de l'historique (texte + graphiques générés)
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+            for chart_path in msg.get("charts", []):
+                if os.path.exists(chart_path):
+                    with open(chart_path, "r", encoding="utf-8") as f:
+                        components.html(f.read(), height=500, scrolling=True)
             if msg.get("etapes"):
                 with st.expander("Étapes et tools appelés"):
                     for etape in msg["etapes"]:
@@ -228,13 +246,25 @@ with tab_chat:
                     reponse, etapes = run_async(
                         run_agent(prompt, thread_id=st.session_state.thread_id)
                     )
+                    charts = extract_html_paths(etapes, reponse)
+
                     st.markdown(reponse)
+                    for chart_path in charts:
+                        with open(chart_path, "r", encoding="utf-8") as f:
+                            components.html(f.read(), height=500, scrolling=True)
+
                     if etapes:
                         with st.expander("Étapes et tools appelés"):
                             for etape in etapes:
                                 st.text(etape)
+
                     st.session_state.messages.append(
-                        {"role": "assistant", "content": reponse, "etapes": etapes}
+                        {
+                            "role": "assistant",
+                            "content": reponse,
+                            "etapes": etapes,
+                            "charts": charts,
+                        }
                     )
                 except Exception as exc:
                     err_msg = (
@@ -274,3 +304,16 @@ with tab_dash:
         components.html(html_content, height=850, scrolling=True)
     else:
         st.info("Aucun fichier `assets/dashboard.html` trouvé. Cliquez sur le bouton ci-dessus pour le générer.")
+
+@st.cache_resource
+def get_event_loop():
+    """Conserve une seule boucle asyncio ouverte pour réutiliser l'agent et le serveur MCP."""
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    return loop
+
+
+def run_async(coro):
+    """Exécute une coroutine sur la boucle persistante."""
+    loop = get_event_loop()
+    return loop.run_until_complete(coro)

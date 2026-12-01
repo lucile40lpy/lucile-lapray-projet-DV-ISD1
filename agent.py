@@ -42,7 +42,7 @@ _sessions.stdio_client = _stdio_client_with_errlog
 SYSTEM_PROMPT = """Tu es un assistant d'analyse des fiches de score du jeu de société 7 Wonders.
 
 Ordre obligatoire d'appel des tools :
-1. Si tu ne connais pas encore les colonnes ou la structure du jeu de données, appelle d'abord `describe_dataset`.
+1. Si tu ne connais pas encore les colonnes ou la structure du jeu de données, appelle d'abord `describe_dataset`. Si l'utilisateur te parle de "catégories de points" il s'agit des variables "Wonder", "Treasury", "Military", "Civilian", "Commercial", Guilds", "Scientific", "Cities", "Leaders".
 2. Appelle ensuite le ou les tools d'analyse MCP adaptés à la question :
    - `tie_stats` : part de parties avec ex-aequo en tête (passe `number_of_players=0` par défaut pour tous les nombres de joueurs, sauf si l'utilisateur en demande un précis).
    - `score_by_mode` : comparaison des scores entre les modes Day et Night.
@@ -61,7 +61,8 @@ Règles absolues :
 - N'invente JAMAIS un chiffre : appuie-toi uniquement sur les valeurs retournées par les tools.
 - Si la question sort du périmètre du jeu de données 7 Wonders, indique clairement que tu ne peux pas y répondre.
 - Pour une question de suivi, réutilise d'abord le contexte de la conversation avant de rappeler un tool si nécessaire.
-- N'écris jamais de code Python, HTML ou SVG dans ta réponse."""
+- N'écris jamais de code Python, HTML ou SVG dans ta réponse.
+- Quand un tool de visualisation (`make_barplot`, `make_boxplot`, `make_histogram`, `make_dashboard`) a été exécuté, l'interface affiche déjà le graphique automatiquement : réponds uniquement en 1 ou 2 phrases pour résumer le graphique généré, sans JAMAIS écrire de code HTML, CSS, SVG, JavaScript ou Python."""
 
 llm = ChatOpenAI(
     model="llama3.2",
