@@ -1,9 +1,9 @@
 """Agent ReAct (LangGraph) : tools MCP (serveur 7 Wonders) + tools locaux (graphiques Plotly).
 
 Points de robustesse pour les questions qui se suivent :
-- un tour raté (JSON de tool écrit en texte, exception) est EFFACÉ de la mémoire du fil,
-  pour ne pas empoisonner les questions suivantes ;
-- en cas de faux appel de tool, l'agent réessaie avec un rappel des tools existants.
+- un tour raté (JSON de tool écrit en texte, code HTML/JS, erreur inventée, exception)
+  est EFFACÉ de la mémoire du fil, pour ne pas empoisonner les questions suivantes ;
+- en cas de sortie défectueuse, une repair loop relance l'agent avec une consigne ciblée.
 """
 import os
 import re
@@ -39,27 +39,30 @@ def _patch_stderr_for_jupyter() -> None:
 _patch_stderr_for_jupyter()
 
 SYSTEM_PROMPT = """Tu es un assistant d'analyse des fiches de score du jeu de société 7 Wonders.
+
+Ordre obligatoire d'appel des tools :
+1. Si tu ne connais pas encore les colonnes ou la structure du jeu de données, appelle d'abord `describe_dataset`.
+2. Appelle ensuite le ou les tools d'analyse MCP adaptés à la question :
+   - `group_stats` : statistiques d'une colonne (`target_col`), globalement ou groupées par `group_by`, avec filtre optionnel (`filter_col`, `filter_val`). Renvoie moyenne, médiane, écart-type, min, max pour une variable numérique, ou le compte des valeurs pour une variable textuelle.
+   - `compare_categories_by_group` : compare les colonnes numériques de points (Wonder, Military, Guilds, etc.) selon `group_by` (défaut `Winner_looser`), avec `stat` (`mean`, `median`, `min`, `max`) et filtre optionnel.
+   - `game_extremes_stats` : analyses par partie (`id_Game`) sur `metric_col` (défaut `Score`) groupées par `group_by` (défaut `Number of players`) : `analysis='ties'` (ex-aequo en tête), `analysis='margin'` (écart 1er–2e) ou `analysis='winner_score'`.
+   - `standardize_variable` : standardisation (z-score) d'une variable numérique, valeurs extrêmes au-delà de `z_threshold` et z-score moyen optionnel par `group_by`.
+3. Si l'utilisateur demande un graphique ou un tableau de bord, appelle le tool de visualisation adapté :
+   - `make_boxplot` : boxplot HTML (`y_col`, `x_col` optionnel).
+   - `make_histogram` : histogramme HTML (`col`, `color_col` optionnel, `normalized=True` pour une densité normalisée avec transparence).
+   - `make_barplot` : barplot HTML (`x_col`, `y_col` optionnel ; utilise `x_col='point_types'` sans `y_col` pour les moyennes par catégorie de points).
+   - `make_dashboard` : dashboard complet de 4 graphiques dans `assets/dashboard.html`.
+
 Règles absolues :
-- Réponds toujours en français, de façon concise.
-- Pour toute question sur les données, appelle un tool. Utilise UNIQUEMENT les tools fournis, jamais un nom inventé.
-- Pour appeler un tool, utilise le mécanisme d'appel de tools. N'écris JAMAIS de JSON ni de code dans ta réponse.
-- N'invente JAMAIS un chiffre : utilise uniquement les valeurs retournées par les tools.
+- Réponds toujours en français, de façon claire et concise.
+- Utilise UNIQUEMENT les tools fournis et le mécanisme d'appel de tools. N'écris JAMAIS de JSON, ni de code Python, HTML, CSS, SVG ou JavaScript dans ta réponse.
+- Les tools lisent automatiquement le fichier CSV : ne passe JAMAIS de paramètre `data`.
+- Pour comparer `Score` entre `Day` et `Night`, utilise `group_stats(target_col='Score', group_by='Mode')` (et `make_barplot(x_col='Mode', y_col='Score')` pour le graphique).
+- N'invente JAMAIS un chiffre : appuie-toi uniquement sur les valeurs retournées par les tools.
 - Si un tool retourne un message commençant par « Erreur », recopie cette erreur et n'écris aucun chiffre.
 - Si la question est hors du jeu de données 7 Wonders, dis que tu ne peux pas y répondre.
-
-Choix du tool :
-- describe_dataset : aperçu des données et des colonnes (à appeler si tu hésites sur un nom de colonne).
-- tie_stats : parties à égalité en tête, par nombre de joueurs.
-- score_by_mode : scores Day contre Night.
-- points_by_result : points moyens par type selon gagnant / intermédiaire / perdant.
-- column_stats : moyenne, médiane, min, max d'une colonne numérique, ou compte des valeurs d'une colonne texte.
-- standardize_variable : z-score ou min-max d'une variable numérique.
-- get_color_palette : couleurs des types de points.
-- make_boxplot, make_histogram, make_barplot : graphiques (colonnes : Score, Number of players, Mode, Winner_looser, ou un type de points).
-- make_dashboard : dashboard de 4 graphiques.
-Après un graphique, indique simplement le fichier créé.
-
-Questions de suivi : « et pour 4 joueurs ? », « pareil pour Night » reprennent le sujet de la question précédente. Reformule-les en une question complète, puis appelle le tool adapté avec les bons arguments."""
+- Quand un tool de visualisation a été exécuté, l'interface affiche déjà le graphique automatiquement : résume-le en 1 ou 2 phrases en indiquant le fichier créé.
+- Questions de suivi (« et pour 4 joueurs ? », « pareil pour Night ») : reprends le sujet de la question précédente, reformule-la mentalement puis appelle le tool adapté avec les bons arguments."""
 
 MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")  # ex. OLLAMA_MODEL=qwen2.5:7b
 MAX_RETRIES = 2
@@ -74,7 +77,7 @@ llm = ChatOpenAI(
 
 memory = MemorySaver()
 _agent = None
-_tool_names: list = []
+_tool_names: list[str] = []
 
 
 async def _get_agent():
@@ -96,7 +99,7 @@ async def _get_agent():
 
 
 # --------------------------------------------------------------------------
-# Utilitaires
+# Utilitaires & détection pour la repair loop
 # --------------------------------------------------------------------------
 def _text(content) -> str:
     """Texte d'un message (les tools MCP renvoient une liste de blocs {'type','text'})."""
@@ -107,13 +110,36 @@ def _text(content) -> str:
     return str(content)
 
 
-_TOOLCALL_RE = re.compile(r'"name"\s*:\s*"[^"]+"[\s\S]*"(?:parameters|arguments)')
+_BAD_OUTPUT_RE = re.compile(
+    r'(\{"name"\s*:|"parameters"\s*:|"arguments"\s*:|<!DOCTYPE|<html|<svg|const\s+data\s*=)',
+    re.IGNORECASE,
+)
 
 
-def _looks_like_tool_call(text: str) -> bool:
-    """Détecte un appel de tool écrit en texte (JSON, même mal formé) au lieu d'un vrai appel."""
-    t = re.sub(r"^json\s*", "", text.strip().strip("`").strip())
-    return t.startswith(("{", "[")) and bool(_TOOLCALL_RE.search(t))
+def _needs_repair(reponse: str, etapes: list[str]) -> str | None:
+    """Détecte une réponse défectueuse de llama3.2 et retourne la consigne de réparation."""
+    if not reponse.strip():
+        return "Ta réponse est vide. Résume clairement les résultats obtenus en français."
+
+    if _BAD_OUTPUT_RE.search(reponse):
+        return (
+            "Tu as écrit du JSON ou du code HTML/JS dans ta réponse au lieu d'exécuter les tools. "
+            "N'écris JAMAIS de JSON ni de code, et ne passe jamais de paramètre `data`. "
+            f"Appelle directement un des tools existants parmi : {', '.join(_tool_names)} "
+            "(ex: group_stats(target_col='Score', group_by='Mode'), "
+            "compare_categories_by_group(group_by='Winner_looser'), "
+            "make_barplot(x_col='point_types') ou make_barplot(x_col='Mode', y_col='Score')), "
+            "puis réponds uniquement en français avec les vrais chiffres retournés."
+        )
+
+    if "erreur :" in reponse.lower() and not etapes:
+        return (
+            "Tu as écrit un message d'erreur sans appeler aucun tool. "
+            f"Appelle d'abord le tool adapté parmi : {', '.join(_tool_names)} "
+            "avec les noms exacts de colonnes du jeu de données 7 Wonders."
+        )
+
+    return None
 
 
 async def _count_messages(agent, config) -> int:
@@ -133,7 +159,7 @@ async def _rollback(agent, config, n_before: int) -> None:
         pass  # au pire, le fil garde le tour raté : « Nouvelle conversation » règle le problème
 
 
-async def _run_once(agent, config, prompt: str):
+async def _run_once(agent, config, prompt: str) -> tuple[str, list[str], str]:
     etapes, reponse, dernier = [], "", ""
     async for chunk in agent.astream({"messages": [("human", prompt)]}, config):
         if "model" in chunk:
@@ -147,38 +173,48 @@ async def _run_once(agent, config, prompt: str):
             for msg in chunk["tools"]["messages"]:
                 dernier = _text(msg.content)
                 etapes.append(f"Résultat : {dernier[:300]}")
-    # llama3.2 renvoie parfois une réponse vide après un tool : on retombe sur la sortie du tool
     if not reponse.strip():
         reponse = dernier or "Aucune réponse de l'agent."
-    return reponse, etapes
+    return reponse, etapes, dernier
 
 
 async def run_agent(question: str, thread_id: str = "default") -> tuple[str, list[str]]:
-    """Pose une question à l'agent. Retourne (réponse, étapes).
+    """Pose une question à l'agent avec repair loop et rollback sur échec.
 
-    Un même thread_id = même conversation (mémoire MemorySaver). Un tour raté n'est
-    jamais conservé dans la mémoire du fil.
+    Retourne (réponse, étapes). Un même thread_id = même conversation (MemorySaver).
     """
     agent = await _get_agent()
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 15}
     n_before = await _count_messages(agent, config)
-    prompt, etapes = question, []
+    prompt = question
+    etapes_all: list[str] = []
+    dernier_tool = ""
 
-    for _ in range(MAX_RETRIES + 1):
+    for tentative in range(MAX_RETRIES + 1):
         try:
-            reponse, etapes = await _run_once(agent, config, prompt)
+            reponse, etapes, dernier_tool = await _run_once(agent, config, prompt)
         except Exception:
             await _rollback(agent, config, n_before)
             raise
-        if not _looks_like_tool_call(reponse):
-            return reponse, etapes
-        # Faux appel de tool écrit en texte : on l'efface de la mémoire et on réessaie
+
+        etapes_all.extend(etapes)
+        consigne = _needs_repair(reponse, etapes)
+        if not consigne:
+            return reponse, etapes_all
+
+        # Sortie défectueuse : on efface le tour raté de la mémoire avant de réessayer
         await _rollback(agent, config, n_before)
-        prompt = (f"{question}\n\n(Rappel : n'écris pas de JSON. Appelle un des tools existants "
-                  f"parmi : {', '.join(_tool_names)} ; ou réponds directement en français.)")
+        if tentative < MAX_RETRIES:
+            etapes_all.append(f"[Repair loop #{tentative + 1}] Correction demandée au modèle")
+            prompt = f"{question}\n\n(Consigne de correction : {consigne})"
+
+    # Repli propre si toutes les tentatives échouent
+    if dernier_tool and not _BAD_OUTPUT_RE.search(dernier_tool):
+        return dernier_tool, etapes_all
 
     return (
-        "Je n'ai pas réussi à choisir un tool valide pour cette question. "
+        "Je n'ai pas réussi à exécuter un tool valide pour cette question. "
         "Reformule-la plus précisément (colonne, mode, nombre de joueurs...).",
-        etapes + ["Échec : le modèle a écrit un appel de tool en texte à chaque tentative."],
+        etapes_all + ["Échec : le modèle n'a pas produit de réponse valide après réparation."],
     )
+```[cite: 13]
